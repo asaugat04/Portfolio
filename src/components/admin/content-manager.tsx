@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, Pencil, Trash2 } from "lucide-react";
-import { EntryForm, type EditorField } from "@/components/admin/entry-form";
+import { EntryForm } from "@/components/admin/entry-form";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -28,18 +28,16 @@ import { routes } from "@/constants/routes";
 import { apiFetch } from "@/lib/api/client";
 import type { Section, ContentEntry } from "@/schemas/content";
 
-export function ContentManager({
+export function ContentManager<K extends Section>({
   section,
   entries,
-  fields,
 }: {
-  section: Section;
-  entries: ContentEntry[];
-  fields: EditorField[];
+  section: K;
+  entries: ContentEntry<K>[];
 }) {
   const router = useRouter();
-  const [editing, setEditing] = useState<ContentEntry | "new" | null>(null);
-  const [deleting, setDeleting] = useState<ContentEntry | null>(null);
+  const [editing, setEditing] = useState<ContentEntry<K> | "new" | null>(null);
+  const [deleting, setDeleting] = useState<ContentEntry<K> | null>(null);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const [isSaved, setIsSaved] = useState(false);
@@ -71,7 +69,6 @@ export function ContentManager({
             key={JSON.stringify(entries[0])}
             section={section}
             entry={entries[0]}
-            fields={fields}
             position={0}
             onBusyChange={setBusy}
             onSaved={() => {
@@ -173,7 +170,6 @@ export function ContentManager({
               key={editing === "new" ? "new" : editing.id}
               section={section}
               entry={editing === "new" ? undefined : editing}
-              fields={fields}
               position={entries.reduce(
                 (max, entry) => Math.max(max, entry.position + 1),
                 0,

@@ -3,54 +3,28 @@ import { useId, useState, type FormEvent } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import {
-  EditorFieldInput,
-  type EditorField,
-} from "@/components/admin/editor-field";
-export type { EditorField } from "@/components/admin/editor-field";
-import {
-  contentSchemas,
-  type Section,
-  type ContentEntry,
-} from "@/schemas/content";
+import { EditorFieldInput } from "@/components/admin/editor-field";
+import { getEntryEditor } from "@/components/admin/entry-editor";
+import { type Section, type ContentEntry } from "@/schemas/content";
 import { apiFetch } from "@/lib/api/client";
 import { routes } from "@/constants/routes";
 
-export function EntryForm({
+export function EntryForm<K extends Section>({
   section,
   entry,
-  fields,
   position,
   onSaved,
   onBusyChange,
 }: {
-  section: Section;
-  entry?: ContentEntry;
-  fields: EditorField[];
+  section: K;
+  entry?: ContentEntry<K>;
   position: number;
   onSaved: () => void;
   onBusyChange: (busy: boolean) => void;
 }) {
   const prefix = useId();
-  const [values, setValues] = useState<Record<string, string | boolean>>(() =>
-    Object.fromEntries(
-      fields.map(({ key, type }) => {
-        const value = entry?.data[key as keyof typeof entry.data] as unknown;
-        return [
-          key,
-          Array.isArray(value)
-            ? value.join("\n")
-            : typeof value === "boolean"
-              ? value
-              : typeof value === "string"
-                ? value
-                : type === "checkbox"
-                  ? true
-                  : "",
-        ];
-      }),
-    ),
-  );
+  const editor = getEntryEditor(section);
+  const [values, setValues] = useState(() => editor.initialValues(entry?.data));
   const [visible, setVisible] = useState(entry?.visible ?? true);
   const [order, setOrder] = useState(entry?.position ?? position);
   const [pending, setPending] = useState(false);
@@ -62,33 +36,15 @@ export function EntryForm({
   async function submit(event: FormEvent) {
     event.preventDefault();
     setError("");
-    const raw = Object.fromEntries(
-      fields.map(({ key, type }) => [
-        key,
-        type === "lines"
-          ? String(values[key])
-              .split("\n")
-              .map((line) => line.trim())
-              .filter(Boolean)
-          : values[key],
-      ]),
-    );
-    const result = contentSchemas[section].safeParse(raw);
-    if (
-      !result.success &&
-      result.error.issues.some((issue) => issue.path[0] !== selected?.key)
-    ) {
-      setError(
-        result.error.issues
-          .map((issue) => `${issue.path.join(".")}: ${issue.message}`)
-          .join(". "),
-      );
+    const { data, error } = editor.input(values, selected?.key);
+    if (error) {
+      setError(error);
       return;
     }
     setPending(true);
     onBusyChange(true);
     try {
-      const input = { data: raw, position: order, visible };
+      const input = { data, position: order, visible };
       let body: typeof input | FormData = input;
       if (selected) {
         body = new FormData();
@@ -114,7 +70,7 @@ export function EntryForm({
   return (
     <form onSubmit={submit} className="space-y-5">
       <fieldset disabled={pending} className="space-y-5">
-        {fields.map((field) => (
+        {editor.fields.map((field) => (
           <EditorFieldInput
             key={field.key}
             field={field}

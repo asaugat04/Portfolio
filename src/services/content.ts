@@ -1,6 +1,7 @@
 import "server-only";
+import { routes } from "@/constants/routes";
 import { randomUUID } from "node:crypto";
-import { unstable_cache, revalidateTag } from "next/cache";
+import { unstable_cache, revalidateTag, revalidatePath } from "next/cache";
 import { after } from "next/server";
 import { z } from "zod";
 import { uploadAsset } from "@/lib/cloudinary";
@@ -83,6 +84,7 @@ export async function saveEntry(
     throw new HttpError(404, "Entry not found");
   let asset: { publicId: string; url: string } | undefined;
   let publicId: string | undefined;
+  let saved;
   try {
     if (file) {
       publicId = `${cloudinaryFolder}/${randomUUID()}`;
@@ -106,7 +108,7 @@ export async function saveEntry(
         : db.contentEntry.create({
             data: { section, ...meta, data: validated },
           });
-    const saved = asset
+    saved = asset
       ? (
           await db.$transaction([
             operation,
@@ -118,7 +120,6 @@ export async function saveEntry(
         )[0]
       : await operation;
     revalidateTag(portfolioCacheTag, { expire: 0 });
-    return saved;
   } catch (error) {
     if (publicId)
       await db.mediaAsset
@@ -133,6 +134,9 @@ export async function saveEntry(
   } finally {
     after(cleanupAssets);
   }
+  revalidatePath(routes.home);
+  revalidatePath(routes.admin, "layout");
+  return saved;
 }
 
 export async function deleteEntry(section: Section, id: string) {
@@ -147,4 +151,6 @@ export async function deleteEntry(section: Section, id: string) {
   if (!result.count) throw new HttpError(404, "Entry not found");
   revalidateTag(portfolioCacheTag, { expire: 0 });
   after(cleanupAssets);
+  revalidatePath(routes.home);
+  revalidatePath(routes.admin, "layout");
 }

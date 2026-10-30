@@ -2,7 +2,7 @@ import { requireAdminPage } from "@/lib/admin";
 import { listEntries } from "@/services/content";
 import { sections } from "@/constants/content";
 import { PageHeading } from "@/components/admin/page-heading";
-import { ProjectsEditor } from "./partials/projects-editor";
+import { ContentManager } from "@/components/admin/content-manager";
 
 export default async function Page() {
   await requireAdminPage();
@@ -13,7 +13,7 @@ export default async function Page() {
         title={sections["projects"].title}
         description="Edit the content shown on your portfolio."
       />
-      <ProjectsEditor entries={entries} />
+      <ContentManager section="projects" entries={entries} />
     </>
   );
 }
