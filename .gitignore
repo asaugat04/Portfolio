@@ -15,7 +15,6 @@ src/generated/
 *.pem
 
 # Local tooling and operating-system files
-/AGENTS.md
 .idea/
 .vscode/
 .codex/
