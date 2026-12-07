@@ -60,7 +60,7 @@ function ProjectCard({ data }: { data: ContentEntry<"projects">["data"] }) {
               href={data.codeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-[50px] border border-[#474559] px-4 py-2 text-[13px] font-bold text-[#474559] transition-colors hover:bg-[#474559] hover:text-white portfolio-dark:border-[#d2d2d2] portfolio-dark:text-[#d2d2d2]"
+              className="inline-flex items-center gap-2 rounded-[50px] border border-[#474559] px-4 py-2 text-[13px] font-bold text-[#474559] transition-colors hover:bg-[#474559] hover:text-white portfolio-dark:border-[#d2d2d2] portfolio-dark:text-[#d2d2d2] portfolio-dark:hover:bg-[#d2d2d2] portfolio-dark:hover:text-[#0d0c15]"
             >
               <FontAwesomeIcon icon={faCode} aria-hidden="true" />
               View Code
