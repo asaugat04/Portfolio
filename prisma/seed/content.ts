@@ -34,6 +34,8 @@ export const seedContent = {
           "Implemented production ready recruitment workflows across multiple user roles",
         ],
         image: "",
+        liveUrl: "",
+        codeUrl: "",
       },
     },
     {
@@ -52,6 +54,8 @@ export const seedContent = {
           "Contributed to a scalable SaaS architecture supporting tenant-based management",
         ],
         image: "",
+        liveUrl: "",
+        codeUrl: "",
       },
     },
     {
@@ -70,6 +74,8 @@ export const seedContent = {
           "Solved large-scale dynamic sitemap and mathematical content rendering challenges",
         ],
         image: "",
+        liveUrl: "",
+        codeUrl: "",
       },
     },
     {
@@ -88,6 +94,8 @@ export const seedContent = {
           "Improved SEO, accessibility, and page performance across the platform",
         ],
         image: "",
+        liveUrl: "",
+        codeUrl: "",
       },
     },
     {
@@ -106,6 +114,8 @@ export const seedContent = {
           "Collaborated on API design and CMS architecture for scalable content management",
         ],
         image: "",
+        liveUrl: "",
+        codeUrl: "",
       },
     },
   ],

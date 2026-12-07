@@ -26,6 +26,8 @@ export const contentSchemas = {
     tags: z.array(text).max(30),
     highlights: z.array(text).max(30),
     image: assetUrl.or(z.literal("")).default(""),
+    liveUrl: webUrl.or(z.literal("")).default(""),
+    codeUrl: webUrl.or(z.literal("")).default(""),
   }),
   certifications: z.object({ title: text, description, image: assetUrl }),
   experience: z.object({
