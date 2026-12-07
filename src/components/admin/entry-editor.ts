@@ -132,6 +132,16 @@ const editorFields = {
       label: "Project image (optional)",
       type: "image",
     },
+    {
+      key: "liveUrl",
+      label: "Live project URL (optional)",
+      type: "url",
+    },
+    {
+      key: "codeUrl",
+      label: "View code URL (optional)",
+      type: "url",
+    },
   ],
   resume: [
     {

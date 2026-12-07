@@ -1,7 +1,11 @@
 import { PortfolioImage } from "@/components/shared/portfolio-image";
 import { Fragment } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCheck } from "@fortawesome/free-solid-svg-icons";
+import {
+  faCheck,
+  faArrowUpRightFromSquare,
+  faCode,
+} from "@fortawesome/free-solid-svg-icons";
 import type { ContentEntry } from "@/schemas/content";
 
 function ProjectCard({ data }: { data: ContentEntry<"projects">["data"] }) {
@@ -38,6 +42,32 @@ function ProjectCard({ data }: { data: ContentEntry<"projects">["data"] }) {
           </li>
         ))}
       </ul>
+      {(data.liveUrl || data.codeUrl) && (
+        <div className="mt-4 flex gap-3">
+          {data.liveUrl && (
+            <a
+              href={data.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-[50px] bg-[#474559] px-4 py-2 text-[13px] font-bold text-white transition-colors hover:bg-[#ffc200] hover:text-[#1a1a1a]"
+            >
+              <FontAwesomeIcon icon={faArrowUpRightFromSquare} aria-hidden="true" />
+              Live Project
+            </a>
+          )}
+          {data.codeUrl && (
+            <a
+              href={data.codeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-[50px] border border-[#474559] px-4 py-2 text-[13px] font-bold text-[#474559] transition-colors hover:bg-[#474559] hover:text-white portfolio-dark:border-[#d2d2d2] portfolio-dark:text-[#d2d2d2]"
+            >
+              <FontAwesomeIcon icon={faCode} aria-hidden="true" />
+              View Code
+            </a>
+          )}
+        </div>
+      )}
     </div>
   );
 }
