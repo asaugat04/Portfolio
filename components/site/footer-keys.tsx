@@ -3,14 +3,15 @@
 import { useEffect, useRef } from "react";
 import { siteConfig } from "@/config/site";
 
-type Key = { x: number; y: number; glow: number; limit: number };
+type Key = { x: number; y: number; glow: number };
 type Wave = { x: number; y: number; startedAt: number };
 
-const cap = [24, 24, 24];
-const skirt = "#000000";
+/** Barely lighter than the footer itself, so the keys stay a background. */
+const cap = [15, 15, 15];
+const skirt = "#030303";
 const lit = [1, 3, 5].map((start) => parseInt(siteConfig.brandColor.slice(start, start + 2), 16));
-/** Keys under words stay dim enough to read over. */
-const dimLimit = 0.22;
+/** The most yellow a key ever gets. */
+const brightest = 0.15;
 const reach = 150;
 const waveSpeed = 0.75;
 const waveWidth = 80;
@@ -35,22 +36,14 @@ export function FooterKeys() {
     let frame = 0;
 
     const layOut = () => {
-      const { width, height, left, top } = area.getBoundingClientRect();
+      const { width, height } = area.getBoundingClientRect();
       const ratio = Math.min(window.devicePixelRatio, 3);
       canvas.width = width * ratio;
       canvas.height = height * ratio;
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
       const columns = Math.max(6, Math.round(width / 68));
       size = width / columns;
-      const words = [...area.querySelectorAll("[data-over-keys]")].map((element) => element.getBoundingClientRect());
-      keys = Array.from({ length: columns * Math.ceil(height / size) }, (_, index) => {
-        const x = (index % columns) * size;
-        const y = Math.floor(index / columns) * size;
-        const isUnderWords = words.some(
-          (box) => x + size > box.left - left && x < box.right - left && y + size > box.top - top && y < box.bottom - top,
-        );
-        return { x, y, glow: 0, limit: isUnderWords ? dimLimit : 1 };
-      });
+      keys = Array.from({ length: columns * Math.ceil(height / size) }, (_, index) => ({ x: (index % columns) * size, y: Math.floor(index / columns) * size, glow: 0 }));
       wake();
     };
 
@@ -81,7 +74,7 @@ export function FooterKeys() {
         context.beginPath();
         context.roundRect(key.x + gap, key.y + gap + sink, face, face - sink, size * 0.16);
         context.fill();
-        context.fillStyle = mix(Math.min(key.glow, key.limit));
+        context.fillStyle = mix(key.glow * brightest);
         context.beginPath();
         context.roundRect(key.x + gap, key.y + gap + sink, face, face - travel, size * 0.16);
         context.fill();

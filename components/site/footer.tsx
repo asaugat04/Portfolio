@@ -16,7 +16,7 @@ export async function Footer() {
       <div className="shell relative flex min-h-[34rem] flex-col justify-end gap-20 pt-24 pb-8 lg:min-h-[46rem] lg:gap-28">
         <ContactCall email={profile.email} />
         <div className="flex flex-wrap justify-between gap-x-12 gap-y-2 text-small">
-          <nav aria-label="Footer" data-over-keys>
+          <nav aria-label="Footer">
             <ul className="flex flex-wrap gap-x-6">
               {navigation(Boolean(profile.hashnodeHost)).map(({ label, href }) => (
                 <li key={href}>
@@ -25,7 +25,7 @@ export async function Footer() {
               ))}
             </ul>
           </nav>
-          <ul aria-label="Profiles" data-over-keys className="flex flex-wrap gap-x-6">
+          <ul aria-label="Profiles" className="flex flex-wrap gap-x-6">
             {socialLinks(profile).map(({ label, href }) => (
               <li key={href}>
                 <ExternalLink href={href} rel="me noopener noreferrer" className={linkClass}>{label}</ExternalLink>
