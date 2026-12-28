@@ -1,11 +1,195 @@
 generator client {
   provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  output   = "../lib/generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
 }
+
+// ---------------------------------------------------------------- content
+
+/// One row. Everything about the owner that appears across the site.
+model Profile {
+  id              String    @id @default("profile")
+  name            String
+  role            String
+  headline        String
+  intro           String
+  about           String
+  location        String
+  email           String
+  phone           String?
+  availability    String?
+  isAvailable     Boolean   @default(true)
+  now             String?
+  photoUrl        String?
+  photoAlt        String?
+  resumePublicId  String?
+  resumeUpdatedAt DateTime?
+  githubUrl       String?
+  linkedinUrl     String?
+  facebookUrl     String?
+  instagramUrl    String?
+  xUrl            String?
+  hashnodeHost    String?
+  updatedAt       DateTime  @updatedAt
+}
+
+model Experience {
+  id           String    @id @default(cuid())
+  role         String
+  company      String
+  companyUrl   String?
+  location     String?
+  startDate    DateTime
+  endDate      DateTime?
+  summary      String
+  highlights   String[]
+  technologies String[]
+  position     Int       @default(0)
+  isPublished  Boolean   @default(true)
+  updatedAt    DateTime  @updatedAt
+
+  @@index([isPublished, position])
+}
+
+model Education {
+  id          String    @id @default(cuid())
+  degree      String
+  institution String
+  location    String?
+  startDate   DateTime?
+  endDate     DateTime?
+  description String?
+  position    Int       @default(0)
+  isPublished Boolean   @default(true)
+  updatedAt   DateTime  @updatedAt
+
+  @@index([isPublished, position])
+}
+
+model Skill {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  group       String
+  /// Short legend printed on the keycap of the 3D device.
+  position    Int      @default(0)
+  isPublished Boolean  @default(true)
+  updatedAt   DateTime @updatedAt
+
+  @@index([isPublished, position])
+}
+
+model Certification {
+  id            String    @id @default(cuid())
+  title         String
+  issuer        String
+  issuedAt      DateTime?
+  description   String?
+  credentialUrl String?
+  imageUrl      String?
+  position      Int       @default(0)
+  isPublished   Boolean   @default(true)
+  updatedAt     DateTime  @updatedAt
+
+  @@index([isPublished, position])
+}
+
+model Project {
+  id             String   @id @default(cuid())
+  slug           String   @unique
+  title          String
+  kind           String
+  summary        String
+  problem        String?
+  role           String?
+  highlights     String[]
+  outcome        String?
+  technologies   String[]
+  year           Int?
+  liveUrl        String?
+  repoUrl        String?
+  coverUrl       String?
+  coverAlt       String?
+  isFeatured     Boolean  @default(false)
+  seoTitle       String?
+  seoDescription String?
+  position       Int      @default(0)
+  isPublished    Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([isPublished, position])
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  position    Int      @default(0)
+  isPublished Boolean  @default(true)
+  updatedAt   DateTime @updatedAt
+
+  @@index([isPublished, position])
+}
+
+model Testimonial {
+  id          String   @id @default(cuid())
+  quote       String
+  author      String
+  authorRole  String?
+  position    Int      @default(0)
+  isPublished Boolean  @default(true)
+  updatedAt   DateTime @updatedAt
+
+  @@index([isPublished, position])
+}
+
+/// Search and sharing settings for one public page. The key matches config/pages.ts.
+model PageSeo {
+  key         String   @id
+  title       String
+  description String
+  imageUrl    String?
+  noIndex     Boolean  @default(false)
+  updatedAt   DateTime @updatedAt
+}
+
+model Media {
+  id        String   @id @default(cuid())
+  publicId  String   @unique
+  url       String
+  name      String
+  format    String
+  bytes     Int
+  width     Int?
+  height    Int?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String?
+  body      String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([isRead, createdAt])
+}
+
+/// Fixed-window counter for the public contact form. The key is a salted hash, never an address.
+model ContactThrottle {
+  key         String   @id
+  count       Int
+  windowStart DateTime
+}
+
+// ---------------------------------------------------------------- better-auth
 
 model User {
   id            String    @id
@@ -13,7 +197,6 @@ model User {
   email         String    @unique
   emailVerified Boolean   @default(false)
   image         String?
-  isAdmin       Boolean   @default(false)
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
@@ -26,10 +209,10 @@ model Session {
   id        String   @id
   expiresAt DateTime
   token     String   @unique
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
   ipAddress String?
   userAgent String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
   userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -38,23 +221,22 @@ model Session {
 }
 
 model Account {
-  id                     String    @id
-  accountId              String
-  providerId             String
-  userId                 String
-  user                   User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  accessToken            String?
-  refreshToken           String?
-  idToken                String?
-  accessTokenExpiresAt   DateTime?
-  refreshTokenExpiresAt  DateTime?
-  scope                  String?
-  password               String?
-  createdAt              DateTime  @default(now())
-  updatedAt              DateTime  @updatedAt
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
 
   @@index([userId])
-  @@unique([providerId, accountId])
   @@map("account")
 }
 
@@ -70,51 +252,11 @@ model Verification {
   @@map("verification")
 }
 
-// Each section has its own Zod schema. Data is validated on reads and writes.
-// A singleton uses its section name as its primary key.
-model ContentEntry {
-  id        String   @id @default(cuid())
-  section   String
-  position  Int      @default(0)
-  visible   Boolean  @default(true)
-  data      Json
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@index([section, position])
-}
-
-model Message {
-  id             String    @id @default(cuid())
-  name           String
-  email          String
-  message        String
-  readAt         DateTime?
-  emailSentAt    DateTime?
-  emailError     Boolean   @default(false)
-  createdAt      DateTime  @default(now())
-
-  @@index([createdAt])
-}
-
 model RateLimit {
-  id          String   @id
-  count       Int      @default(1)
-  expiresAt   DateTime
-
-  @@index([expiresAt])
-}
-
-model AuthRateLimit {
   id          String @id
   key         String @unique
   count       Int
   lastRequest BigInt
-}
 
-model MediaAsset {
-  publicId  String   @id
-  url       String?  @unique
-  pending   Boolean  @default(true)
-  createdAt DateTime @default(now())
+  @@map("rateLimit")
 }

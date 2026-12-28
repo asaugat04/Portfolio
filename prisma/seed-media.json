@@ -1,0 +1,65 @@
+{
+  "vatsalya": {
+    "publicId": "portfolio/image/vatsalya",
+    "url": "https://res.cloudinary.com/iglbkuee/image/upload/v1798445159/portfolio/image/vatsalya.jpg",
+    "name": "vatsalya.jpg",
+    "format": "jpg",
+    "bytes": 112790,
+    "width": 1600,
+    "height": 1000
+  },
+  "react-github-workshop": {
+    "publicId": "portfolio/image/react-github-workshop",
+    "url": "https://res.cloudinary.com/iglbkuee/image/upload/v1798445159/portfolio/image/react-github-workshop.jpg",
+    "name": "project-image02.jpg",
+    "format": "jpg",
+    "bytes": 219357,
+    "width": 1600,
+    "height": 1131
+  },
+  "jobscater": {
+    "publicId": "portfolio/image/jobscater",
+    "url": "https://res.cloudinary.com/iglbkuee/image/upload/v1798445159/portfolio/image/jobscater.jpg",
+    "name": "jobscater.jpg",
+    "format": "jpg",
+    "bytes": 104430,
+    "width": 1600,
+    "height": 1000
+  },
+  "acms-360": {
+    "publicId": "portfolio/image/acms-360",
+    "url": "https://res.cloudinary.com/iglbkuee/image/upload/v1798445159/portfolio/image/acms-360.jpg",
+    "name": "acms-360.jpg",
+    "format": "jpg",
+    "bytes": 83971,
+    "width": 1600,
+    "height": 1000
+  },
+  "kheldrishya": {
+    "publicId": "portfolio/image/kheldrishya",
+    "url": "https://res.cloudinary.com/iglbkuee/image/upload/v1798445159/portfolio/image/kheldrishya.jpg",
+    "name": "kheldrishya.jpg",
+    "format": "jpg",
+    "bytes": 278690,
+    "width": 1600,
+    "height": 1000
+  },
+  "cyber-security-workshop": {
+    "publicId": "portfolio/image/cyber-security-workshop",
+    "url": "https://res.cloudinary.com/iglbkuee/image/upload/v1798445159/portfolio/image/cyber-security-workshop.jpg",
+    "name": "project-image01.jpeg",
+    "format": "jpg",
+    "bytes": 232247,
+    "width": 1600,
+    "height": 1107
+  },
+  "saugat-adhikari": {
+    "publicId": "portfolio/image/saugat-adhikari",
+    "url": "https://res.cloudinary.com/iglbkuee/image/upload/v1798445159/portfolio/image/saugat-adhikari.png",
+    "name": "myimage.png",
+    "format": "png",
+    "bytes": 383865,
+    "width": 400,
+    "height": 400
+  }
+}
