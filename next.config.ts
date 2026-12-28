@@ -1,20 +1,30 @@
 import type { NextConfig } from "next";
+import { localAddresses } from "./config/dev";
+import { imageHosts, securityHeaders } from "./config/security";
 
-const config: NextConfig = {
+const nextConfig: NextConfig = {
+  experimental: {
+    agentFeedback: true,
+  },
+  allowedDevOrigins: localAddresses,
   poweredByHeader: false,
-  devIndicators: false,
-  experimental: { inlineCss: true },
+  cacheComponents: true,
+  partialPrefetching: true,
+  images: {
+    formats: ["image/avif", "image/webp"],
+    remotePatterns: imageHosts.map((hostname) => ({ protocol: "https", hostname })),
+  },
   async headers() {
-    return [
-      {
-        source: "/:path*",
-        headers: [
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "X-Frame-Options", value: "DENY" },
-        ],
+    return [{ source: "/:path*", headers: securityHeaders }];
+  },
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
       },
-    ];
+    },
   },
 };
-export default config;
+
+export default nextConfig;
