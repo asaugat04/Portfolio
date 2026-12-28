@@ -14,8 +14,8 @@ function Key({ label, isDown, tone, theme, onPress }: SingleKeyProps) {
   const root = useRef<Group>(null);
   const isHeld = useRef(false);
   const invalidate = useThree((state) => state.invalidate);
-  const color = tone === "brand" ? "#ffc200" : theme === "dark" ? "#ffc200" : "#2b2e34";
-  const legendColor = color === "#ffc200" ? "#1d1f23" : "#ffffff";
+  const color = tone === "brand" ? "#ffc200" : theme === "dark" ? "#ffc200" : "#242424";
+  const legendColor = color === "#ffc200" ? "#121212" : "#ffffff";
   const geometry = useMemo(() => createKeyGeometry(2.3, 1.05, 2.3, 0.78), []);
   const legend = useMemo(() => legendTexture(label, legendColor), [label, legendColor]);
 
@@ -47,7 +47,7 @@ function Key({ label, isDown, tone, theme, onPress }: SingleKeyProps) {
     <group ref={root} rotation={[0, -0.42, 0]}>
       <mesh receiveShadow position={[0, 0, 0]}>
         <boxGeometry args={[2.75, 0.34, 2.75]} />
-        <meshStandardMaterial color="#17191c" roughness={0.8} />
+        <meshStandardMaterial color="#0d0d0d" roughness={0.8} />
       </mesh>
       <group
         ref={cap}

@@ -81,7 +81,7 @@ export function MediaLibrary({ items }: { items: MediaItem[] }) {
 }
 
 /** The image field in forms: what is chosen now, and a window to choose another. */
-export function ImagePicker({ id, value, media, onChange }: { id: string; value: string; media: MediaItem[]; onChange: (url: string) => void }) {
+export function ImagePicker({ id, label, value, media, onChange }: { id: string; label: string; value: string; media: MediaItem[]; onChange: (url: string) => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const [added, setAdded] = useState<MediaItem[]>([]);
@@ -94,7 +94,7 @@ export function ImagePicker({ id, value, media, onChange }: { id: string; value:
     <div className="flex flex-wrap items-center gap-5">
       {value && <Image src={value} alt="Chosen image" width={240} height={150} className="aspect-[8/5] w-48 rounded-key bg-panel object-cover object-top" />}
       <div className="flex flex-wrap items-center gap-4">
-        <Button id={id} tone="plain" onClick={() => dialog.current?.showModal()}>{value ? "Change image" : "Choose an image"}</Button>
+        <Button id={id} aria-label={`${value ? "Change image" : "Choose an image"}, ${label}`} tone="plain" onClick={() => dialog.current?.showModal()}>{value ? "Change image" : "Choose an image"}</Button>
         {value && <button type="button" onClick={() => onChange("")} className="min-h-11 px-2 font-semibold underline-offset-4 hover:underline">Remove</button>}
       </div>
       <dialog ref={dialog} aria-labelledby={titleId} className="m-auto max-h-[85dvh] w-[min(56rem,calc(100vw-2rem))] overflow-y-auto rounded-screen bg-paper p-5 text-ink backdrop:bg-black/60 sm:p-8">

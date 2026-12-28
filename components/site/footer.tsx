@@ -5,11 +5,12 @@ import { mainNavigation } from "@/config/routes";
 import { getProfile } from "@/lib/content/queries";
 import { socialLinks } from "@/lib/seo/json-ld";
 
+/** Always black, so the light page also ends in black and yellow. */
 export async function Footer() {
   const profile = await getProfile();
   const linkClass = "inline-block py-2 font-semibold underline-offset-4 hover:underline";
   return (
-    <footer className="bg-field text-on-field">
+    <footer data-theme="dark" className="bg-field text-on-field">
       <div className="shell band grid gap-14">
         <ContactCall email={profile.email} />
         <div className="flex flex-wrap justify-between gap-x-12 gap-y-6 border-field-line not-first:border-t not-first:pt-6 text-small">

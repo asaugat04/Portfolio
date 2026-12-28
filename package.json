@@ -13,7 +13,7 @@
     "db:seed": "prisma db seed",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --import tsx --test tests/unit/*.test.ts",
-    "test:security": "node --import tsx --test --test-concurrency=1 tests/security/*.test.ts",
+    "test:security": "NEXT_PUBLIC_SITE_URL=http://localhost:54850 next build && node --env-file=.env.local --import tsx --test tests/security/*.test.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {

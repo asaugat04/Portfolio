@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/config/site";
+import { themeConfig } from "@/config/site";
 import { getProfile } from "@/lib/content/queries";
 
 export default async function manifest(): Promise<MetadataRoute.Manifest> {
@@ -9,8 +9,8 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
     short_name: name.split(" ")[0],
     start_url: "/",
     display: "minimal-ui",
-    background_color: siteConfig.brandColor,
-    theme_color: siteConfig.brandColor,
+    background_color: themeConfig.colors.dark,
+    theme_color: themeConfig.colors.dark,
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/icon-512.png", sizes: "512x512", type: "image/png" },

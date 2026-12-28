@@ -48,7 +48,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           <p className="mt-6 max-w-[52ch] text-lead">{project.summary}</p>
           {(project.liveUrl || project.repoUrl) && (
             <div className="mt-9 flex flex-wrap gap-x-4 gap-y-5">
-              {project.liveUrl && <ButtonAnchor href={project.liveUrl} tone="field" target="_blank" rel="noopener noreferrer">Open the live site</ButtonAnchor>}
+              {project.liveUrl && <ButtonAnchor href={project.liveUrl} target="_blank" rel="noopener noreferrer">Open the live site</ButtonAnchor>}
               {project.repoUrl && <ButtonAnchor href={project.repoUrl} tone="plain" target="_blank" rel="noopener noreferrer">Read the code</ButtonAnchor>}
             </div>
           )}

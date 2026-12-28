@@ -18,7 +18,7 @@ export default async function ResumePage() {
         <p>{profile.role} in {profile.location}</p>
         {profile.resumePublicId && (
           <div className="mt-9 print:hidden">
-            <ButtonAnchor href={routes.resumeFile} tone="field">Download the PDF</ButtonAnchor>
+            <ButtonAnchor href={routes.resumeFile}>Download the PDF</ButtonAnchor>
             {profile.resumeUpdatedAt && <p className="mt-4 text-small">Updated {formatDay(profile.resumeUpdatedAt)}</p>}
           </div>
         )}

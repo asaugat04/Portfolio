@@ -8,7 +8,7 @@ export const siteConfig = {
 
 export const themeConfig = {
   storageKey: "theme",
-  colors: { light: "#ffc200", dark: "#1d1f23" },
+  colors: { light: "#ffffff", dark: "#080808" },
 } as const;
 
 export const deviceConfig = {

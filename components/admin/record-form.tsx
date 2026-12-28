@@ -107,7 +107,7 @@ export function RecordForm({ fields, values, media = [], submitLabel = "Save cha
             return (
               <FieldShell key={field.name} {...shell}>
                 {({ id }) => (
-                  <Controller control={control} name={field.name} render={({ field: input }) => <ImagePicker id={id} value={String(input.value ?? "")} media={media} onChange={input.onChange} />} />
+                  <Controller control={control} name={field.name} render={({ field: input }) => <ImagePicker id={id} label={field.label} value={String(input.value ?? "")} media={media} onChange={input.onChange} />} />
                 )}
               </FieldShell>
             );

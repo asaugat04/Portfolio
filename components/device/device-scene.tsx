@@ -220,7 +220,7 @@ function Device({ keys, activeIndex, focusedIndex, idle, theme, still, onPress, 
 
       <group position={[1.56, 0.33, -0.78]}>
         <RoundedBox args={[2.2, 0.1, 1.46]} radius={0.045} receiveShadow>
-          <meshStandardMaterial color="#101214" roughness={0.3} />
+          <meshStandardMaterial color="#0b0b0b" roughness={0.3} />
         </RoundedBox>
         <mesh ref={screen} position={[0, 0.054, 0]} rotation={[-Math.PI / 2, 0, 0]}>
           <planeGeometry args={[2.04, 1.275]} />

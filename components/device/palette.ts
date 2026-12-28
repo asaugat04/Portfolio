@@ -4,23 +4,23 @@ import type { Theme } from "@/lib/theme/use-theme";
 /** The device wears the colours the page is not using. */
 export const devicePalette: Record<Theme, Record<"casing" | "well" | "cap" | "legend" | "active" | "activeLegend" | "knob" | "mark", string>> = {
   light: {
-    casing: "#2b2e34",
-    well: "#17191c",
+    casing: "#242424",
+    well: "#0d0d0d",
     cap: "#f4f5f5",
-    legend: "#1d1f23",
+    legend: "#121212",
     active: siteConfig.brandColor,
-    activeLegend: "#1d1f23",
+    activeLegend: "#121212",
     knob: siteConfig.brandColor,
-    mark: "#1d1f23",
+    mark: "#121212",
   },
   dark: {
     casing: siteConfig.brandColor,
-    well: "#1d1f23",
-    cap: "#33373e",
+    well: "#121212",
+    cap: "#232323",
     legend: "#f4f5f5",
     active: "#ffffff",
-    activeLegend: "#1d1f23",
-    knob: "#2b2e34",
+    activeLegend: "#121212",
+    knob: "#1c1c1c",
     mark: siteConfig.brandColor,
   },
 };
