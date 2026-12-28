@@ -1,10 +1,9 @@
-import Script from "next/script";
 import { Suspense } from "react";
+import { Analytics } from "@/components/site/analytics";
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
 import { PageTransition } from "@/components/site/page-transition";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
-import { siteConfig } from "@/config/site";
 
 export default function SiteLayout({ children }: LayoutProps<"/">) {
   return (
@@ -21,18 +20,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
         {children}
       </main>
       <Footer />
-      {siteConfig.analyticsId && process.env.NODE_ENV === "production" && <Analytics id={siteConfig.analyticsId} />}
+      <Analytics />
     </div>
-  );
-}
-
-function Analytics({ id }: { id: string }) {
-  return (
-    <>
-      <Script src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`} strategy="lazyOnload" />
-      <Script id="analytics" strategy="lazyOnload">
-        {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config",${JSON.stringify(id)});`}
-      </Script>
-    </>
   );
 }

@@ -1,6 +1,7 @@
+import { analyticsConfig } from "./site";
+
 const isDev = process.env.NODE_ENV === "development";
-const hasAnalytics = Boolean(process.env.NEXT_PUBLIC_GA_ID);
-const analytics = hasAnalytics ? ["https://*.googletagmanager.com", "https://*.google-analytics.com"] : [];
+const analytics = analyticsConfig.googleId ? ["https://*.googletagmanager.com", "https://*.google-analytics.com", "https://*.analytics.google.com"] : [];
 
 export const imageHosts = ["res.cloudinary.com", "cdn.hashnode.com"] as const;
 
