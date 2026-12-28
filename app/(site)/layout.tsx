@@ -1,6 +1,8 @@
 import Script from "next/script";
+import { Suspense } from "react";
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
+import { PageTransition } from "@/components/site/page-transition";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { siteConfig } from "@/config/site";
 
@@ -11,6 +13,9 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
         Skip to content
       </a>
       <SmoothScroll />
+      <Suspense fallback={null}>
+        <PageTransition />
+      </Suspense>
       <Header />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         {children}

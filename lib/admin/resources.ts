@@ -51,7 +51,7 @@ export const resources = {
   experience: {
     label: "Experience",
     singular: "job",
-    description: "Shown on About and Resume.",
+    description: "Shown on the mountain on the home page, on About and on Resume.",
     titleField: "role",
     detailField: "company",
     fields: [
@@ -60,7 +60,7 @@ export const resources = {
       { name: "companyUrl", label: "Company website", type: "url" },
       { name: "location", label: "Location", type: "text", max: 80 },
       { name: "startDate", label: "Started", type: "month", required: true },
-      { name: "endDate", label: "Ended", type: "month", help: "Leave empty if you still work here." },
+      { name: "endDate", label: "Ended", type: "month", help: "Leave empty if you still work here. The job then stands on the summit of the mountain." },
       { name: "summary", label: "Summary", type: "textarea", max: 400, required: true },
       { name: "highlights", label: "What you did", type: "list", style: "lines", max: 320, maxItems: 10, help: "One per line." },
       { name: "technologies", label: "Worked with", type: "list", style: "tags", max: 30, maxItems: 16, help: "Separate with commas." },
@@ -150,8 +150,6 @@ export const profileFields: readonly Field[] = [
   { name: "intro", label: "Introduction", type: "textarea", max: 320, required: true },
   { name: "about", label: "About you", type: "textarea", max: 2400, required: true, help: "Leave an empty line between paragraphs." },
   { name: "now", label: "What you are doing now", type: "textarea", max: 400 },
-  { name: "isAvailable", label: "Open to new work", type: "switch" },
-  { name: "availability", label: "Availability note", type: "text", max: 80, help: "Like “Open to remote roles and freelance work”." },
   { name: "photoUrl", label: "Photo", type: "image" },
   { name: "photoAlt", label: "Describe the photo", type: "text", max: 160 },
 ];

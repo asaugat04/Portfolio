@@ -3,9 +3,9 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "@/lib/theme/use-theme";
-import { SceneBoundary } from "./scene-boundary";
+import { SceneBoundary } from "@/components/ui/scene-boundary";
 import type { SingleKeyProps } from "./single-key-scene";
-import { loadDeviceFont } from "./textures";
+import { loadLegendFont } from "./textures";
 
 const SingleKeyScene = dynamic(() => import("./single-key-scene"), { ssr: false });
 
@@ -19,7 +19,7 @@ export function SingleKey({ className, ...props }: Omit<SingleKeyProps, "theme">
     // Small screens hide it. Nothing 3D is downloaded or kept while it has no size.
     const observer = new ResizeObserver(([entry]) => {
       if (entry.contentRect.width === 0) return setCanRender(false);
-      loadDeviceFont().then(() => !cancelled && setCanRender(true));
+      loadLegendFont().then(() => !cancelled && setCanRender(true));
     });
     if (box.current) observer.observe(box.current);
     return () => {

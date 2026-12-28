@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Device } from "@/components/device/device";
+import { Journey } from "@/components/journey/journey";
 import { PostList } from "@/components/site/post-list";
 import { ProjectCard } from "@/components/site/project-card";
+import { Stars } from "@/components/site/stars";
 import { ButtonLink } from "@/components/ui/button";
 import { routes } from "@/config/routes";
 import { homeConfig } from "@/config/site";
 import { getPosts } from "@/lib/blog/queries";
-import { getProfile, getProjects, getServices, getSkills, getTestimonials } from "@/lib/content/queries";
+import { getExperience, getProfile, getProjects, getServices, getSkills, getTestimonials } from "@/lib/content/queries";
+import { buildJourney } from "@/lib/journey/build";
 import { homeGraph, JsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const generateMetadata = (): Promise<Metadata> => pageMetadata("home");
 
 export default async function HomePage() {
-  const [profile, projects, skills, services, testimonials, posts] = await Promise.all([
-    getProfile(), getProjects(), getSkills(), getServices(), getTestimonials(), getPosts(),
+  const [profile, projects, skills, services, testimonials, posts, experience] = await Promise.all([
+    getProfile(), getProjects(), getSkills(), getServices(), getTestimonials(), getPosts(), getExperience(),
   ]);
   const featured = projects.filter((project) => project.isFeatured).slice(0, homeConfig.featuredProjects);
 
@@ -24,28 +26,23 @@ export default async function HomePage() {
     <>
       <JsonLd data={homeGraph(profile, skills)} />
 
-      <section className="bg-field text-on-field">
-        <div className="shell grid gap-x-6 pt-8 pb-12 split:min-h-[calc(100svh-4.5rem)] split:grid-cols-[1fr_1.12fr] split:content-center split:pt-4">
+      <section className="relative isolate overflow-x-clip bg-field text-on-field">
+        <Stars />
+        <div className="shell relative grid gap-x-6 pt-8 pb-12 split:min-h-[calc(100svh-4.5rem)] split:grid-cols-[1fr_1.12fr] split:content-center split:pt-4">
           <div className="split:self-end">
             <h1 className="display text-[clamp(3rem,1.3rem+6.8vw,8.25rem)] min-[2200px]:text-[10rem]">{profile.name}</h1>
             <p className="heading mt-6 max-w-[24ch] text-title">{profile.headline}</p>
           </div>
-          {/* Phones see the device right after the headline. Wide screens see it beside everything. */}
+          {/* Phones see the mountain right after the headline. Wide screens see it beside everything. */}
           <div className="split:col-start-2 split:row-span-2 split:row-start-1">
-            <Device idle={{ title: profile.name.split(" ")[0], line: profile.role }} />
+            <Journey stops={buildJourney(experience)} />
           </div>
           <div>
             <p className="mt-4 max-w-[52ch]">{profile.intro}</p>
             <div className="mt-9 flex flex-wrap gap-x-4 gap-y-5">
-              <ButtonLink href={routes.work} data-screen-title="Work" data-screen-line={projects.length === 1 ? "1 project" : `${projects.length} projects`}>See the work</ButtonLink>
-              <ButtonLink href={routes.contact} tone="plain" data-screen-title="Contact" data-screen-line={profile.email}>Write to me</ButtonLink>
+              <ButtonLink href={routes.work}>See the work</ButtonLink>
+              <ButtonLink href={routes.contact} tone="plain">Write to me</ButtonLink>
             </div>
-            {profile.isAvailable && profile.availability && (
-              <p className="mt-8 flex items-baseline gap-2.5 text-small">
-                <span aria-hidden="true" className="size-2.5 shrink-0 rounded-full bg-[#1c6b3c] dark:bg-[#7fd6a0]" />
-                {profile.availability}
-              </p>
-            )}
           </div>
         </div>
       </section>

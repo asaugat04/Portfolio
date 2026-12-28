@@ -35,6 +35,15 @@ const canReveal = () =>
   !("GestureEvent" in window) &&
   !window.matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)").matches;
 
+/** For the sun on the home page: the colours fade while it is being dragged, and the drag goes on. */
+function setTheme(theme: Theme) {
+  if (theme === readTheme()) return;
+  const root = document.documentElement;
+  root.dataset.themeFade = "";
+  applyTheme(theme);
+  setTimeout(() => delete root.dataset.themeFade, 600);
+}
+
 export function useTheme() {
   const theme = useSyncExternalStore<Theme>(subscribe, readTheme, () => "light");
 
@@ -48,5 +57,5 @@ export function useTheme() {
     document.startViewTransition(() => flushSync(() => applyTheme(next)));
   }, []);
 
-  return { theme, toggleTheme };
+  return { theme, toggleTheme, setTheme };
 }

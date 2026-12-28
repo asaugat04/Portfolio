@@ -24,7 +24,7 @@ The seed only fills an empty database. Running it again changes nothing.
 |---|---|
 | `config/` | Every constant: routes, limits, security headers, cache tags, environment |
 | `lib/` | Logic: content queries, dashboard rules, sign in, uploads, blog feed, SEO |
-| `components/` | `site`, `admin`, `device` (the 3D object), `ui` |
+| `components/` | `site`, `admin`, `journey` (the 3D mountain), `key` (the 3D key), `ui` |
 | `app/` | Routes only |
 | `prisma/` | Schema, migrations, seed |
 
@@ -39,7 +39,7 @@ The seed only fills an empty database. Running it again changes nothing.
 ```bash
 npm run lint
 npm run typecheck
-npm test                # blog cleaning, form rules, beat machine
+npm test                # blog cleaning, form rules, jobs on the mountain
 npm run verify          # contact form limit, every reachable state
 npm run test:security   # builds, starts and attacks the real app on port 54850
 ```

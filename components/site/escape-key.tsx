@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { SingleKey } from "@/components/device/single-key";
+import { SingleKey } from "@/components/key/single-key";
 import { routes } from "@/config/routes";
 
 /** Pressing Escape, on screen or on the keyboard, goes home. */
