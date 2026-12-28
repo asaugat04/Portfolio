@@ -75,7 +75,7 @@ export function Journey({ stops }: { stops: Stop[] }) {
   return (
     <div>
       {/* Never taller than the screen, so a phone held sideways shows all of it. */}
-      <div className="relative mx-auto aspect-square max-w-[calc(100svh-7rem)] sm:aspect-[5/4] sm:max-w-[calc((100svh-9rem)*1.25)]">
+      <div className="relative mx-auto aspect-square max-w-[calc(100svh-7rem)] sm:aspect-[5/4] sm:max-w-[calc((100svh-9rem)*1.25)] floats:max-w-[calc((100svh-15rem)*1.25)]">
         <div className={clsx("absolute inset-0 transition-opacity duration-300", isReady && "opacity-0")}>
           <MountainMark />
         </div>
@@ -86,7 +86,7 @@ export function Journey({ stops }: { stops: Stop[] }) {
                 <JourneyScene stops={stops} stop={stop} chosen={chosen} theme={theme} still={still} labelRef={labelRef} onStop={goTo} onChoose={choose} onTheme={setTheme} onPlay={markPlayed} onReady={markReady} onLost={showDrawing} />
               </div>
               {current && (
-                <div ref={labelRef} className="pointer-events-none absolute top-0 left-0 hidden w-max max-w-[20rem] rounded-key bg-on-field px-4 py-2.5 text-small leading-snug text-field opacity-0 transition-opacity duration-200 sm:block">
+                <div ref={labelRef} className="pointer-events-none absolute top-0 left-0 hidden w-max max-w-[20rem] rounded-key bg-on-field px-4 py-2.5 text-small leading-snug text-field opacity-0 transition-opacity duration-200 floats:block">
                   <StopText stop={current} chosen={chosen} />
                 </div>
               )}
@@ -99,10 +99,10 @@ export function Journey({ stops }: { stops: Stop[] }) {
         <div className="flex min-h-18 items-center justify-center gap-4 text-small text-field-mute">
           {stops.length > 1 && <StepButton label="Earlier job" isOff={isFirst} onClick={() => goTo(stop - 1)}><ArrowDown aria-hidden="true" size={20} /></StepButton>}
           <div className="min-w-0 max-w-[34ch] text-center">
-            {/* On a small screen the words stand here, so they never cover the mountain. */}
-            <div className={clsx("text-on-field", isReady && "sm:hidden")}><StopText stop={current} chosen={chosen} /></div>
+            {/* Where the label has no room to float, the words stand here. */}
+            <div className={clsx("text-on-field", isReady && "floats:hidden")}><StopText stop={current} chosen={chosen} /></div>
             {/* Gone after the first try. It keeps its room, so nothing jumps. */}
-            {isReady && <p className={clsx("mt-1 text-xs transition-opacity duration-500 sm:mt-0", hasPlayed && "opacity-0")} aria-hidden="true">Drag the climber or the {theme === "dark" ? "moon" : "sun"}</p>}
+            {isReady && <p className={clsx("mt-1 text-xs transition-opacity duration-500 floats:mt-0", hasPlayed && "opacity-0")} aria-hidden="true">Drag the climber or the {theme === "dark" ? "moon" : "sun"}</p>}
           </div>
           {stops.length > 1 && <StepButton label="Later job" isOff={isLast} onClick={() => goTo(stop + 1)}><ArrowUp aria-hidden="true" size={20} /></StepButton>}
           <p role="status" className="sr-only">{describe(current, chosen)}</p>
