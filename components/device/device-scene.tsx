@@ -14,6 +14,8 @@ type SceneProps = {
   keys: DeviceKey[];
   activeIndex: number | null;
   focusedIndex: number | null;
+  /** The browser took the graphics away. */
+  onLost: () => void;
   idle: { title: string; line: string };
   theme: Theme;
   still: boolean;
@@ -96,6 +98,11 @@ function Keycap({
         onPress(index);
       }}
     >
+      {isFocused && (
+        <mesh geometry={geometry} position={[0, -0.1, 0]} scale={[1.2, 0.9, 1.2]}>
+          <meshBasicMaterial color={colors.active} toneMapped={false} />
+        </mesh>
+      )}
       <mesh geometry={geometry} castShadow receiveShadow>
         <meshStandardMaterial color={isActive ? colors.active : colors.cap} roughness={0.5} />
       </mesh>
@@ -257,6 +264,7 @@ export default function DeviceScene(props: SceneProps) {
       onCreated={({ camera, gl }) => {
         camera.lookAt(0, -0.1, 0.1);
         gl.debug.checkShaderErrors = process.env.NODE_ENV === "development";
+        gl.domElement.addEventListener("webglcontextlost", props.onLost, { once: true });
       }}
       gl={{ antialias: true, powerPreference: "low-power" }}
       // Vertical swipes still scroll the page on a phone.

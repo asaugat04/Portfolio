@@ -68,8 +68,19 @@ export function RecordForm({ fields, values, media = [], submitLabel = "Save cha
   useEffect(() => {
     if (!isDirty) return;
     const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    // Links inside the dashboard do not unload the page, so the browser would not ask.
+    const ask = (event: MouseEvent) => {
+      const link = event.target instanceof Element && event.target.closest("a[href]:not([target])");
+      if (!link || event.metaKey || event.ctrlKey || window.confirm("Leave without saving your changes?")) return;
+      event.preventDefault();
+      event.stopPropagation();
+    };
     window.addEventListener("beforeunload", warn);
-    return () => window.removeEventListener("beforeunload", warn);
+    document.addEventListener("click", ask, true);
+    return () => {
+      window.removeEventListener("beforeunload", warn);
+      document.removeEventListener("click", ask, true);
+    };
   }, [isDirty]);
 
   const submit = handleSubmit(async (inputs) => {

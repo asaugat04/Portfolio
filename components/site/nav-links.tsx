@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { mainNavigation } from "@/config/routes";
+import { navigation } from "@/config/routes";
 
-export function NavLinks({ className, onNavigate }: { className?: string; onNavigate?: () => void }) {
+export function NavLinks({ hasBlog, className, onNavigate }: { hasBlog: boolean; className?: string; onNavigate?: () => void }) {
   const pathname = usePathname();
   return (
     <ul className={className}>
-      {mainNavigation.map(({ label, href }) => (
+      {navigation(hasBlog).map(({ label, href }) => (
         <li key={href}>
           <Link
             href={href}

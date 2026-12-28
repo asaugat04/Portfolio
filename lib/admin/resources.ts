@@ -30,7 +30,7 @@ export const resources = {
     detailField: "kind",
     fields: [
       { name: "title", label: "Title", type: "text", max: 60, required: true },
-      { name: "slug", label: "Page address", type: "slug", max: 60, required: true, help: "The last part of the link: /work/your-project" },
+      { name: "slug", label: "Page address", type: "slug", max: 60, required: true, help: "The last part of the link: /work/your-project. Changing it later breaks links people already have." },
       { name: "kind", label: "What it is", type: "text", max: 60, required: true, help: "Like “Recruitment platform”." },
       { name: "summary", label: "Summary", type: "textarea", max: 240, required: true },
       { name: "problem", label: "The problem", type: "textarea", max: 900 },

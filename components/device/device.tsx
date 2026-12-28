@@ -62,15 +62,20 @@ export function Device({ keys, name, role }: { keys: DeviceKey[]; name: string; 
 
   const press = useCallback((index: number) => setActiveIndex((current) => (current === index ? null : index)), []);
   const markReady = useCallback(() => setIsReady(true), []);
+  const showButtons = useCallback(() => {
+    setIsReady(false);
+    setCanRender(false);
+  }, []);
   const active = activeIndex === null ? null : keys[activeIndex];
 
   if (keys.length === 0) return null;
 
   return (
     <div>
-      <div className="relative aspect-[6/5] sm:aspect-[4/3]">
+      {/* Never taller than the screen, so a phone held sideways shows all of it. */}
+      <div className="relative mx-auto aspect-[6/5] max-w-[calc((100svh-7rem)*1.2)] sm:aspect-[4/3] sm:max-w-[calc((100svh-7rem)*1.33)]">
         <div className={clsx("absolute inset-0 grid place-items-center", isReady && "opacity-0")}>
-          <div role="group" aria-label="Skills. Press one to see the projects that use it." className="grid w-[62%] max-w-80 grid-cols-3 gap-2.5 rounded-screen bg-[#17191c] p-3">
+          <div role="group" aria-label="Skills. Press one to see the projects that use it." className="grid w-[62%] max-w-80 grid-cols-3 gap-2.5 rounded-screen bg-[#0d0d0d] p-3">
             {keys.map((item, index) => (
               <button
                 key={item.name}
@@ -80,7 +85,7 @@ export function Device({ keys, name, role }: { keys: DeviceKey[]; name: string; 
                 onClick={() => press(index)}
                 onFocus={(event) => setFocusedIndex(event.currentTarget.matches(":focus-visible") ? index : null)}
                 onBlur={() => setFocusedIndex(null)}
-                className="aspect-square rounded-key bg-[#f4f5f5] font-bold text-[#1d1f23] aria-pressed:bg-brand"
+                className="aspect-square rounded-key bg-[#f4f4f4] text-[clamp(0.6875rem,3.8vw,1.0625rem)] font-bold text-on-brand aria-pressed:bg-brand"
               >
                 {item.label}
               </button>
@@ -88,7 +93,7 @@ export function Device({ keys, name, role }: { keys: DeviceKey[]; name: string; 
           </div>
         </div>
         {canRender && (
-          <SceneBoundary onError={() => setIsReady(false)}>
+          <SceneBoundary onError={showButtons}>
             <div aria-hidden="true" className={clsx("absolute -inset-x-[4%] inset-y-0 transition-opacity duration-300", isReady ? "opacity-100" : "opacity-0")}>
               <DeviceScene
                 keys={keys}
@@ -100,6 +105,7 @@ export function Device({ keys, name, role }: { keys: DeviceKey[]; name: string; 
                 onPress={press}
                 onKnob={toggleTheme}
                 onReady={markReady}
+                onLost={showButtons}
               />
             </div>
           </SceneBoundary>
@@ -107,7 +113,7 @@ export function Device({ keys, name, role }: { keys: DeviceKey[]; name: string; 
       </div>
 
       <div role="status" className="min-h-18 text-center text-small text-field-mute">
-        {active ? <Readout item={active} /> : <p>Press a key to see where I used it. Turn the knob to change the lights.</p>}
+        {active ? <Readout item={active} /> : <p>Press a key to see where I used it.{isReady && " Turn the knob to change the lights."}</p>}
       </div>
     </div>
   );

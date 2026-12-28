@@ -25,7 +25,7 @@ export default async function AboutPage() {
           {paragraphs(profile.about).map((text) => <p key={text}>{text}</p>)}
         </div>
         {profile.photoUrl && (
-          <Image src={profile.photoUrl} alt={profile.photoAlt ?? profile.name} width={400} height={400} preload sizes="(min-width: 1024px) 34vw, 90vw" className="aspect-square w-full max-w-md rounded-screen object-cover lg:-mt-48 lg:justify-self-end" />
+          <Image src={profile.photoUrl} alt={profile.photoAlt ?? profile.name} width={400} height={400} preload sizes="(min-width: 1024px) 34vw, 90vw" className="aspect-square w-full max-w-sm rounded-screen object-cover lg:-mt-48 lg:justify-self-end" />
         )}
       </div>
 

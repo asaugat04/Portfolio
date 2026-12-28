@@ -5,7 +5,7 @@ import { useRef } from "react";
 import { NavLinks } from "./nav-links";
 
 /** A native dialog: it traps focus, closes with Escape and returns focus by itself. */
-export function MobileMenu() {
+export function MobileMenu({ hasBlog }: { hasBlog: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const close = () => dialog.current?.close();
   return (
@@ -25,7 +25,7 @@ export function MobileMenu() {
           </button>
         </div>
         <nav aria-label="Main" className="shell pb-12">
-          <NavLinks onNavigate={close} className="display -ml-3 text-display" />
+          <NavLinks hasBlog={hasBlog} onNavigate={close} className="display -ml-3 text-display" />
         </nav>
       </dialog>
     </div>

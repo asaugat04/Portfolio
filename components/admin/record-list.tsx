@@ -45,7 +45,7 @@ export function RecordList({ resource, items }: { resource: ResourceKey; items: 
   return (
     <DndContext id={id} sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
       <SortableContext items={shown} strategy={verticalListSortingStrategy}>
-        <ul className="grid gap-2.5">
+        <ul className="grid grid-cols-[minmax(0,1fr)] gap-2.5">
           {shown.map((item) => <Row key={item.id} item={item} href={adminScreens.record(resource, item.id)} onToggle={() => toggle(item)} />)}
         </ul>
       </SortableContext>

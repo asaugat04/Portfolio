@@ -44,7 +44,7 @@ npm run verify          # contact form limit, every reachable state
 npm run test:security   # builds, starts and attacks the real app on port 54850
 ```
 
-`test:security` uses the database in `.env.local` and removes the rows it adds. It never sends email. It leaves a build made for port 54850, so run `npm run build` again before `npm start`.
+`test:security` uses the database in `.env.local` and removes the rows it adds. While it runs, a test project is public for a few seconds. Once the site is live, point `DATABASE_URL` at a separate Neon branch first. It never sends email. It leaves a build made for port 54850, so run `npm run build` again before `npm start`.
 
 ## Before going live
 

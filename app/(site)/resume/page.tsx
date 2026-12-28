@@ -6,6 +6,7 @@ import { routes } from "@/config/routes";
 import { getEducation, getExperience, getProfile, getSkills } from "@/lib/content/queries";
 import { groupSkills } from "@/lib/content/group-skills";
 import { formatDay } from "@/lib/format";
+import { JsonLd, resumeGraph } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const generateMetadata = (): Promise<Metadata> => pageMetadata("resume");
@@ -14,6 +15,7 @@ export default async function ResumePage() {
   const [profile, experience, education, skills] = await Promise.all([getProfile(), getExperience(), getEducation(), getSkills()]);
   return (
     <>
+      <JsonLd data={resumeGraph(profile, { experience, education, skills })} />
       <PageHeading title="Resume">
         <p>{profile.role} in {profile.location}</p>
         {profile.resumePublicId && (
