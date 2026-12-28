@@ -1,10 +1,12 @@
 import type { NextConfig } from "next";
+import { localAddresses } from "./config/dev";
 import { imageHosts, securityHeaders } from "./config/security";
 
 const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
+  allowedDevOrigins: localAddresses,
   poweredByHeader: false,
   cacheComponents: true,
   partialPrefetching: true,
