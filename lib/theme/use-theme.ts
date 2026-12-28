@@ -26,13 +26,21 @@ function applyTheme(theme: Theme) {
   window.dispatchEvent(new Event(changeEvent));
 }
 
+/**
+ * The circle that opens from the knob is drawn on a picture of the page. Safari leaves the sticky header out of
+ * that picture, so the header vanishes until the circle is done. Safari and touch screens change at once instead.
+ */
+const canReveal = () =>
+  "startViewTransition" in document &&
+  !("GestureEvent" in window) &&
+  !window.matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)").matches;
+
 export function useTheme() {
   const theme = useSyncExternalStore<Theme>(subscribe, readTheme, () => "light");
 
   const toggleTheme = useCallback((origin?: { x: number; y: number }) => {
     const next = readTheme() === "dark" ? "light" : "dark";
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!document.startViewTransition || still) return applyTheme(next);
+    if (!canReveal()) return applyTheme(next);
 
     const root = document.documentElement.style;
     root.setProperty("--reveal-x", `${origin?.x ?? window.innerWidth / 2}px`);
