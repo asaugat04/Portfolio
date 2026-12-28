@@ -6,7 +6,7 @@ import { siteConfig } from "@/config/site";
 export default function SiteLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="flex min-h-svh flex-col">
-      <a href="#main" className="sr-only z-50 rounded-key bg-ink px-4 py-3 font-semibold text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+      <a href="#main" className="fixed top-3 left-3 z-50 -translate-y-24 rounded-key bg-ink px-4 py-3 font-semibold text-paper focus:translate-y-0">
         Skip to content
       </a>
       <Header />

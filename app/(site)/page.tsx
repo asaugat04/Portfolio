@@ -50,7 +50,7 @@ export default async function HomePage() {
         <section aria-labelledby="work" className="shell band">
           <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
             <h2 id="work" className="display text-display">Recent work</h2>
-            <Link href={routes.work} className="text-link py-2 font-semibold">All {projects.length} projects</Link>
+            <Link href={routes.work} className="text-link py-3 font-semibold">All {projects.length} projects</Link>
           </div>
           <div className="mt-12 grid gap-x-10 gap-y-16 md:grid-cols-2">
             {featured.map((project, index) => (
@@ -85,7 +85,7 @@ export default async function HomePage() {
         <div>
           <h2 id="about" className="heading text-title">{profile.role} in {profile.location}</h2>
           {profile.now && <p className="mt-5 max-w-[52ch] text-lead">Right now: {lowerFirst(profile.now)}</p>}
-          <p className="mt-7"><Link href={routes.about} className="text-link py-2 font-semibold">How I got here</Link></p>
+          <p className="mt-7"><Link href={routes.about} className="text-link py-3 font-semibold">How I got here</Link></p>
         </div>
       </section>
 
@@ -114,7 +114,7 @@ export default async function HomePage() {
         <section aria-labelledby="writing" className="shell band">
           <div className="mb-12 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
             <h2 id="writing" className="display text-display">Latest writing</h2>
-            <Link href={routes.blog} className="text-link py-2 font-semibold">All posts</Link>
+            <Link href={routes.blog} className="text-link py-3 font-semibold">All posts</Link>
           </div>
           <PostList posts={posts.slice(0, homeConfig.latestPosts)} headingLevel="h3" />
         </section>

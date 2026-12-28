@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTheme } from "@/lib/theme/use-theme";
 import { SceneBoundary } from "./scene-boundary";
 import type { SingleKeyProps } from "./single-key-scene";
@@ -12,16 +12,24 @@ const SingleKeyScene = dynamic(() => import("./single-key-scene"), { ssr: false 
 /** One big key. It decorates a real button nearby, so it is hidden from assistive technology. */
 export function SingleKey({ className, ...props }: Omit<SingleKeyProps, "theme"> & { className?: string }) {
   const { theme } = useTheme();
+  const box = useRef<HTMLDivElement>(null);
   const [canRender, setCanRender] = useState(false);
   useEffect(() => {
     let cancelled = false;
-    loadDeviceFont().then(() => !cancelled && setCanRender(true));
+    // Small screens hide it. Nothing 3D is downloaded until it has a size.
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width === 0) return;
+      observer.disconnect();
+      loadDeviceFont().then(() => !cancelled && setCanRender(true));
+    });
+    if (box.current) observer.observe(box.current);
     return () => {
       cancelled = true;
+      observer.disconnect();
     };
   }, []);
   return (
-    <div aria-hidden="true" className={className}>
+    <div ref={box} aria-hidden="true" className={className}>
       {canRender && (
         <SceneBoundary>
           <SingleKeyScene {...props} theme={theme} />

@@ -8,7 +8,7 @@ import { socialLinks } from "@/lib/seo/json-ld";
 /** Always black, so the light page also ends in black and yellow. */
 export async function Footer() {
   const profile = await getProfile();
-  const linkClass = "inline-block py-2 font-semibold underline-offset-4 hover:underline";
+  const linkClass = "inline-block min-w-11 py-3 font-semibold underline-offset-4 hover:underline";
   return (
     <footer data-theme="dark" className="bg-field text-on-field">
       <div className="shell band grid gap-14">

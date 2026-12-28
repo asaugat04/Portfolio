@@ -51,8 +51,8 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
         {/* Cleaned in lib/blog/feed.ts, which allows plain article markup only. */}
         <div className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />
         <p className="mt-16 flex flex-wrap gap-x-8">
-          <Link href={routes.blog} className="text-link py-2 font-semibold">All posts</Link>
-          <a href={post.url} target="_blank" rel="noopener noreferrer" className="text-link py-2 font-semibold">Comment on Hashnode</a>
+          <Link href={routes.blog} className="text-link py-3 font-semibold">All posts</Link>
+          <a href={post.url} target="_blank" rel="noopener noreferrer" className="text-link py-3 font-semibold">Comment on Hashnode</a>
         </p>
       </div>
     </article>

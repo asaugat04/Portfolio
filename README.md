@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio
 
-## Getting Started
+Public site and private dashboard. Next.js 16, Prisma on Neon, Cloudinary, better-auth, three.js.
 
-First, run the development server:
+## Run it
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. The dashboard is at `/admin`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+On a new machine, do this once first: copy `.env.example` to `.env.local` and fill it in, then
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install && npm run db:deploy && npm run db:seed
+```
 
-## Learn More
+The seed only fills an empty database. Running it again changes nothing.
 
-To learn more about Next.js, take a look at the following resources:
+## Where things are
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Folder | Holds |
+|---|---|
+| `config/` | Every constant: routes, limits, security headers, cache tags, environment |
+| `lib/` | Logic: content queries, dashboard rules, sign in, uploads, blog feed, SEO |
+| `components/` | `site`, `admin`, `device` (the 3D object), `ui` |
+| `app/` | Routes only |
+| `prisma/` | Schema, migrations, seed |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Colours** are the variables at the top of `app/globals.css`.
 
-## Deploy on Vercel
+**To add a field to the dashboard**, add the column in `prisma/schema.prisma`, run `npm run db:migrate -- --name what_changed` and `npm run db:generate`, then add one line to `lib/admin/resources.ts`. The form, its validation and the save follow from that line.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**To add a dashboard action**, wrap it in `adminAction`. It checks the session. The security tests find new actions by themselves and fail if one is not guarded.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Checks
+
+```bash
+npm run lint
+npm run typecheck
+npm test                # blog cleaning, form rules, device keys
+npm run verify          # contact form limit, every reachable state
+npm run test:security   # builds, starts and attacks the real app on port 54850
+```
+
+`test:security` uses the database in `.env.local` and removes the rows it adds. It never sends email. It leaves a build made for port 54850, so run `npm run build` again before `npm start`.
+
+## Before going live
+
+1. Change the dashboard password under Account.
+2. Make new Neon, Cloudinary and Resend keys and put them in the host's settings.
+3. Make a new `BETTER_AUTH_SECRET` with `openssl rand -base64 32`.
+4. Set `NEXT_PUBLIC_SITE_URL` to the real address. Share images, the sitemap and sign in depend on it.
+5. Host it on Vercel, or behind a proxy that overwrites `x-real-ip` and `x-forwarded-for`. The sign in and contact limits count by visitor address.
+6. Submit `/sitemap.xml` in Google Search Console.
+
+## Blog
+
+Create a blog on Hashnode, then enter its address (like `name.hashnode.dev`) under Contact details. Posts come from the blog's RSS feed and refresh every hour, or at once with "Check for new posts". Their canonical address stays on Hashnode, so search engines do not see a copy.
