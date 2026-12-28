@@ -36,7 +36,7 @@ export function FooterKeys() {
 
     const layOut = () => {
       const { width, height, left, top } = area.getBoundingClientRect();
-      const ratio = Math.min(window.devicePixelRatio, 2);
+      const ratio = Math.min(window.devicePixelRatio, 3);
       canvas.width = width * ratio;
       canvas.height = height * ratio;
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
