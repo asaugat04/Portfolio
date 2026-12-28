@@ -13,6 +13,8 @@ export const adminScreens = {
   account: screen("account"),
   list: (key: string) => screen(key),
   record: (key: string, id: string) => screen(`${key}/${id}`),
+  /** Outside the dashboard frame, so a draft is seen at its real width. */
+  postPreview: (id: string) => `/preview/${id}`,
 };
 
 export const adminNavigation = [

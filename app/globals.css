@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
@@ -308,85 +309,111 @@
   }
 }
 
-/* Articles arrive as HTML from Hashnode, so they are styled by element. */
-@layer components {
-  .prose {
-    max-width: 68ch;
-    font-size: 1.125rem;
+/* The site's look on top of Tailwind Typography, which styles the tags inside an article.
+   Used as "prose prose-lg prose-site". The colours follow the theme by themselves. */
+@utility prose-site {
+  /* Both classes together outrank the plugin's own colours, which come later in the file. */
+  &.prose {
+    --tw-prose-body: var(--ink);
+    --tw-prose-headings: var(--ink);
+    --tw-prose-lead: var(--mute);
+    --tw-prose-links: var(--ink);
+    --tw-prose-bold: var(--ink);
+    --tw-prose-counters: var(--ink);
+    --tw-prose-bullets: var(--ink);
+    --tw-prose-hr: var(--line);
+    --tw-prose-quotes: var(--ink);
+    --tw-prose-quote-borders: var(--brand);
+    --tw-prose-captions: var(--mute);
+    --tw-prose-code: var(--ink);
+    --tw-prose-pre-code: #f4f5f5;
+    --tw-prose-pre-bg: #0d0d0d;
+    --tw-prose-th-borders: var(--line);
+    --tw-prose-td-borders: var(--line);
+    max-width: 76ch;
     line-height: 1.7;
     overflow-wrap: anywhere;
 
-    > * + * {
-      margin-top: 1.4em;
-    }
     :is(h2, h3, h4, h5) {
-      margin-top: 2em;
       font-family: var(--font-display);
       font-weight: 700;
       line-height: 1.2;
       letter-spacing: -0.015em;
     }
     h2 {
+      margin-block: 2em 0.9em;
       font-size: 1.75rem;
     }
     h3 {
+      margin-block: 2em 0.9em;
       font-size: 1.375rem;
     }
     a {
-      text-decoration: underline;
+      font-weight: inherit;
       text-decoration-color: var(--brand);
       text-decoration-thickness: 0.16em;
       text-underline-offset: 0.2em;
     }
-    ul,
-    ol {
-      padding-left: 1.4em;
-    }
-    ul {
-      list-style: disc;
-    }
-    ol {
-      list-style: decimal;
-    }
-    li + li {
-      margin-top: 0.5em;
+    /* The editor wraps the text of each list item in a paragraph. */
+    li > p {
+      margin-block: 0;
     }
     blockquote {
-      padding-left: 1.25em;
-      border-left: 0.3em solid var(--brand);
+      border-left-width: 0.3em;
+      font-style: normal;
+      font-weight: inherit;
+      quotes: none;
     }
-    code {
+    :not(pre) > code {
       padding: 0.1em 0.35em;
       border-radius: 0.3em;
       background: var(--panel);
-      font-size: 0.9em;
+      font-weight: inherit;
+    }
+    code::before,
+    code::after {
+      content: none;
     }
     pre {
-      overflow-x: auto;
-      padding: 1.25rem;
       border-radius: var(--radius-key);
-      background: #0d0d0d;
-      color: #f4f5f5;
-      line-height: 1.55;
       overflow-wrap: normal;
     }
-    pre code {
-      padding: 0;
-      background: none;
-    }
     img {
-      height: auto;
       border-radius: var(--radius-key);
     }
+    /* A wide table scrolls inside itself on a phone. */
     table {
       display: block;
       overflow-x: auto;
     }
-    th,
-    td {
-      padding: 0.5rem 0.875rem;
-      border: 1px solid var(--line);
-      text-align: left;
+    :is(th, td) > p {
+      margin-block: 0;
+    }
+  }
+}
+
+/* Editing marks, on top of .prose. Visitors never see these. */
+@layer components {
+  .editor-body {
+    .prose {
+      margin-inline: auto;
+    }
+    .is-editor-empty:first-child::before {
+      float: left;
+      height: 0;
+      color: var(--mute);
+      content: attr(data-placeholder);
+      pointer-events: none;
+    }
+    .ProseMirror-selectednode {
+      outline: 3px solid var(--brand);
+      outline-offset: 3px;
+    }
+    .selectedCell {
+      background: color-mix(in oklab, var(--brand), transparent 70%);
+    }
+    :is(th, td) {
+      min-width: 6rem;
     }
   }
 }

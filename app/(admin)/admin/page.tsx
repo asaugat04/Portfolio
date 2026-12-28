@@ -8,10 +8,10 @@ import { countUnread, getAdminProfile, listRecords } from "@/lib/admin/repositor
 export const metadata: Metadata = { title: { absolute: "Dashboard" } };
 
 export default async function AdminHomePage() {
-  const [profile, unread, projects] = await Promise.all([getAdminProfile(), countUnread(), listRecords("projects")]);
+  const [profile, unread, projects, posts] = await Promise.all([getAdminProfile(), countUnread(), listRecords("projects"), listRecords("posts")]);
 
   const todo = [
-    !profile.hashnodeHost && { text: "Add your Hashnode blog address, so posts appear on the site", href: adminScreens.contact },
+    posts.length === 0 && { text: "Write your first blog post", href: adminScreens.record("posts", "new") },
     !profile.resumePublicId && { text: "Upload your resume as a PDF", href: adminScreens.resume },
     !profile.photoUrl && { text: "Add a photo", href: adminScreens.profile },
     ...projects.flatMap((project) => [

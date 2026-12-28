@@ -1,3 +1,4 @@
+import { blogLimits } from "@/config/limits";
 import type { Field } from "./fields";
 
 export const skillGroups = ["Languages", "Frontend", "Backend", "Database", "Tools", "Ways of working"] as const;
@@ -16,6 +17,8 @@ type Resource = {
   description: string;
   titleField: string;
   detailField: string;
+  /** Newest first by this date, instead of an order set by hand. */
+  dateField?: string;
   fields: readonly Field[];
 };
 
@@ -46,6 +49,29 @@ export const resources = {
       { name: "seoTitle", label: "Search title", type: "text", max: 70, help: "Leave empty to use the project title." },
       { name: "seoDescription", label: "Search description", type: "textarea", max: 170, help: "Leave empty to use the summary." },
       published,
+    ],
+  },
+  posts: {
+    label: "Blog",
+    singular: "post",
+    description: "Newest first. A draft is only visible here.",
+    titleField: "title",
+    detailField: "excerpt",
+    dateField: "publishedAt",
+    fields: [
+      { name: "title", label: "Title", type: "text", max: 120, required: true, isWide: true },
+      { name: "excerpt", label: "Summary", type: "textarea", max: 300, help: "Shown under the title in the list of posts. Leave empty to use the first lines." },
+      { name: "body", label: "Post", type: "richtext", max: blogLimits.body },
+      { name: "coverUrl", label: "Cover image", type: "image", help: "Landscape, best at 1600 by 840 pixels.", group: "Publishing" },
+      { name: "coverAlt", label: "Describe the cover", type: "text", max: 160, help: "Read aloud to people who cannot see it. Leave empty if it is only decoration.", group: "Publishing" },
+      { name: "slug", label: "Page address", type: "slug", max: 100, from: "title", required: true, help: "The last part of the link: /blog/your-post. If you change it later, the old link still works.", group: "Publishing" },
+      { name: "publishedAt", label: "Published on", type: "date", help: "Leave empty to use the day you publish it.", group: "Publishing" },
+      { name: "tags", label: "Tags", type: "list", style: "tags", max: 30, maxItems: 5, help: "Up to five, separated with commas. For search engines and feed readers.", group: "Publishing" },
+      { name: "isPublished", label: "Publish on the site", type: "switch", help: "Turn off to keep it as a draft.", group: "Publishing" },
+      { name: "seoTitle", label: "Search title", type: "text", max: 70, help: "Leave empty to use the title.", group: "Search and sharing" },
+      { name: "canonicalUrl", label: "Original address", type: "url", help: "Only if the post was published somewhere else first. Search engines will then show that page.", group: "Search and sharing" },
+      { name: "seoDescription", label: "Search description", type: "textarea", max: 170, help: "Leave empty to use the summary.", group: "Search and sharing" },
+      { name: "shareImageUrl", label: "Share image", type: "image", help: "1200 by 630 pixels. Leave empty to use the cover, or a generated image if there is no cover.", group: "Search and sharing" },
     ],
   },
   experience: {
@@ -163,7 +189,6 @@ export const contactFields: readonly Field[] = [
   { name: "xUrl", label: "X", type: "url" },
   { name: "facebookUrl", label: "Facebook", type: "url" },
   { name: "instagramUrl", label: "Instagram", type: "url" },
-  { name: "hashnodeHost", label: "Hashnode blog address", type: "host", help: "Like name.hashnode.dev, or your own domain if the blog uses one. Posts then appear under Blog." },
 ];
 
 export const seoFields: readonly Field[] = [

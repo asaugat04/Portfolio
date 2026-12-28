@@ -2,51 +2,52 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { cacheTags } from "@/config/cache";
 import { blogLimits } from "@/config/limits";
-import { getProfile } from "@/lib/content/queries";
-import { parseFeed, type Post } from "./feed";
+import { routes } from "@/config/routes";
+import { siteConfig } from "@/config/site";
+import { db } from "@/lib/db";
+import type { Post as PostRow } from "@/lib/generated/prisma/client";
+import { cleanPostHtml, linkHeadings, plainText } from "./html";
 
-/**
- * Posts come from the blog's RSS feed. Hashnode's GraphQL API needs a paid plan since May 2026,
- * and the feed is free and carries the full text.
- */
-async function fetchPosts(host: string): Promise<Post[]> {
-  const response = await fetch(`https://${host}/rss.xml`, {
-    signal: AbortSignal.timeout(blogLimits.timeoutMs),
-    headers: { accept: "application/rss+xml, application/xml" },
-  });
-  if (!response.ok) throw new Error(`Feed answered ${response.status}`);
-  const xml = await response.text();
-  if (xml.length > blogLimits.maxFeedBytes) throw new Error("Feed is too large");
-  return parseFeed(xml);
+function shorten(text: string) {
+  if (text.length <= blogLimits.excerpt) return text;
+  return `${text.slice(0, blogLimits.excerpt).replace(/\s+\S*$/, "")}…`;
 }
 
-type Feed = { posts: Post[]; isDown: boolean };
+/** A stored post with everything the pages show about it. */
+export function toPost(row: PostRow) {
+  const text = plainText(row.body);
+  const words = text.split(" ").length;
+  return {
+    ...row,
+    /** Only what was written by hand. The first lines would repeat right under the title. */
+    summary: row.excerpt,
+    excerpt: row.excerpt ?? shorten(text),
+    // Only a draft preview has no date yet.
+    publishedAt: row.publishedAt ?? row.updatedAt,
+    canonical: row.canonicalUrl ?? `${siteConfig.url}${routes.post(row.slug)}`,
+    words,
+    minutes: Math.max(1, Math.round(words / blogLimits.wordsPerMinute)),
+    ...linkHeadings(cleanPostHtml(row.body)),
+  };
+}
 
-export async function getFeed(): Promise<Feed> {
+export async function getPosts() {
   "use cache";
-  cacheTag(cacheTags.blog, cacheTags.content);
-  const { hashnodeHost } = await getProfile();
-  if (!hashnodeHost) {
-    cacheLife("max");
-    return { posts: [], isDown: false };
-  }
-  try {
-    const posts = await fetchPosts(hashnodeHost);
-    cacheLife("hours");
-    return { posts, isDown: false };
-  } catch (error) {
-    // Hashnode being down must not take the site down. Try again soon.
-    console.error("Could not read the Hashnode feed:", error instanceof Error ? error.message : error);
-    cacheLife("minutes");
-    return { posts: [], isDown: true };
-  }
+  cacheLife("max");
+  cacheTag(cacheTags.content);
+  const rows = await db.post.findMany({ where: { isPublished: true }, orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }] });
+  return rows.map(toPost);
 }
 
-export const getPosts = async () => (await getFeed()).posts;
-
-/** Throws while the feed is down. "Not found" would tell search engines to drop a post that still exists. */
 export async function getPost(slug: string) {
-  const { posts, isDown } = await getFeed();
-  if (isDown) throw new Error("The blog feed is not answering");
+  const posts = await getPosts();
   return posts.find((post) => post.slug === slug) ?? null;
 }
+
+/** The current address of a post that used to live at this one. */
+export async function getMovedTo(slug: string) {
+  const posts = await getPosts();
+  return posts.find((post) => post.previousSlugs.includes(slug))?.slug ?? null;
+}
+
+export type Post = ReturnType<typeof toPost>;

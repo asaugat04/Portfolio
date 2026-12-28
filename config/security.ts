@@ -3,7 +3,7 @@ import { analyticsConfig } from "./site";
 const isDev = process.env.NODE_ENV === "development";
 const analytics = analyticsConfig.googleId ? ["https://*.googletagmanager.com", "https://*.google-analytics.com", "https://*.analytics.google.com"] : [];
 
-export const imageHosts = ["res.cloudinary.com", "cdn.hashnode.com"] as const;
+export const imageHosts = ["res.cloudinary.com"] as const;
 
 /**
  * Pages are prerendered, so a per-request nonce is not possible (see the Next.js CSP guide).

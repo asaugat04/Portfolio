@@ -1,15 +1,25 @@
 import { z } from "zod";
 
 /** One description of a field drives its input, its validation and its limits. */
-type BaseField = { name: string; label: string; help?: string; required?: boolean };
+type BaseField = {
+  name: string;
+  label: string;
+  help?: string;
+  required?: boolean;
+  /** Takes the whole row. Long inputs always do. */
+  isWide?: boolean;
+  /** Fields with the same group share a panel with this heading. */
+  group?: string;
+};
 
 export type Field = BaseField &
   (
     | { type: "text" | "textarea"; max: number }
-    | { type: "slug"; max: number }
-    | { type: "url" | "email" | "image" | "host" }
+    | { type: "slug"; max: number; /** Filled in from this field while it is empty. */ from?: string }
+    | { type: "richtext"; max: number }
+    | { type: "url" | "email" | "image" }
     | { type: "list"; max: number; maxItems: number; style: "lines" | "tags" }
-    | { type: "month" }
+    | { type: "month" | "date" }
     | { type: "number"; min: number; max: number }
     | { type: "switch"; defaultOn?: boolean }
     | { type: "select"; options: readonly string[] }
@@ -38,6 +48,8 @@ function fieldSchema(field: Field): z.ZodType {
     case "text":
     case "textarea":
       return z.string().trim().max(field.max, `Keep it under ${field.max} characters`);
+    case "richtext":
+      return z.string().max(field.max, "This is too long for one post");
     case "slug":
       return z
         .string()
@@ -46,12 +58,6 @@ function fieldSchema(field: Field): z.ZodType {
         .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use lowercase letters, numbers and single hyphens");
     case "email":
       return z.email("Enter a valid email address").max(254);
-    case "host":
-      return z
-        .string()
-        .trim()
-        .toLowerCase()
-        .regex(/^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/, "Enter only the address, like name.hashnode.dev");
     case "url":
       return httpsUrl;
     case "image":
@@ -64,6 +70,12 @@ function fieldSchema(field: Field): z.ZodType {
         .string()
         .regex(/^(19|20)\d{2}-(0[1-9]|1[0-2])$/, "Choose a month")
         .transform((value) => new Date(`${value}-01T00:00:00.000Z`));
+    case "date":
+      return z.iso
+        .date("Choose a date")
+        .transform((value) => new Date(`${value}T00:00:00.000Z`))
+        // One day of room, because "today" starts earlier in Kathmandu than in UTC.
+        .refine((date) => date.getTime() <= Date.now() + 24 * 60 * 60 * 1000, "Choose today or an earlier day");
     case "number":
       return z.coerce.number<unknown>().int().min(field.min).max(field.max);
     case "select":
@@ -90,6 +102,15 @@ export function buildSchema(fields: readonly Field[]) {
   return z.strictObject(shape);
 }
 
+export const slugify = (text: string, max: number) =>
+  text
+    .normalize("NFKD")
+    .toLowerCase()
+    .replace(/[\u0300-\u036f'’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .slice(0, max)
+    .replace(/^-+|-+$/g, "");
+
 export type FormValues = Record<string, string | boolean | string[]>;
 
 /** Turns a database row into what the form inputs hold. */
@@ -104,6 +125,8 @@ export function toFormValues(fields: readonly Field[], record?: Record<string, u
           return [field.name, Array.isArray(value) ? value : []];
         case "month":
           return [field.name, value instanceof Date ? value.toISOString().slice(0, 7) : ""];
+        case "date":
+          return [field.name, value instanceof Date ? value.toISOString().slice(0, 10) : ""];
         default:
           return [field.name, value == null ? "" : String(value)];
       }

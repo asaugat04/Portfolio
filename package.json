@@ -22,12 +22,18 @@
     "@prisma/adapter-neon": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "@react-three/fiber": "^9.8.2",
+    "@tiptap/extension-image": "^3.35.3",
+    "@tiptap/extension-table": "^3.35.3",
+    "@tiptap/extensions": "^3.35.3",
+    "@tiptap/markdown": "^3.35.3",
+    "@tiptap/pm": "^3.35.3",
+    "@tiptap/react": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
     "better-auth": "^1.7.32",
     "cloudinary": "^2.12.1",
     "clsx": "^2.1.1",
-    "fast-xml-parser": "^5.12.2",
     "lenis": "^1.3.32",
     "lucide-react": "^1.96.0",
     "next": "16.5.3",
@@ -43,6 +49,7 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
+    "@tailwindcss/typography": "^0.5.20",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -62,6 +69,7 @@
   },
   "overrides": {
     "effect": "^3.22.1",
-    "mysql2": "^3.24.7"
+    "mysql2": "^3.24.7",
+    "postcss-selector-parser": "^7.1.0"
   }
 }
