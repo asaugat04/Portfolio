@@ -79,7 +79,7 @@ export default async function AboutPage() {
                 <h3 className="heading mt-5 text-title">{item.title}</h3>
                 <p className="mt-1 text-mute">{item.issuer}{item.issuedAt && `, ${formatMonth(item.issuedAt)}`}</p>
                 {item.description && <p className="mt-3 max-w-[52ch]">{item.description}</p>}
-                {item.credentialUrl && <p className="mt-2"><a href={item.credentialUrl} target="_blank" rel="noopener noreferrer" className="text-link py-2 font-semibold">Check the credential</a></p>}
+                {item.credentialUrl && <p className="mt-2"><a href={item.credentialUrl} target="_blank" rel="noopener noreferrer" className="text-link py-3 font-semibold">Check the credential</a></p>}
               </li>
             ))}
           </ul>

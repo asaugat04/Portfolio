@@ -10,7 +10,7 @@ export async function Header() {
   return (
     <header className="sticky top-0 z-40 bg-field text-on-field">
       <div className="shell flex h-18 items-center justify-between gap-4">
-        <Link href={routes.home} className="heading py-2 text-lg whitespace-nowrap">
+        <Link href={routes.home} className="heading py-3 text-lg whitespace-nowrap">
           {name}
         </Link>
         <div className="flex items-center gap-1 md:gap-3">

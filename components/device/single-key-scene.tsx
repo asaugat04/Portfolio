@@ -78,8 +78,8 @@ function Key({ label, isDown, tone, theme, onPress }: SingleKeyProps) {
 
 export default function SingleKeyScene(props: SingleKeyProps) {
   return (
-    <Canvas shadows="percentage" frameloop="demand" dpr={[1, 2]} flat camera={{ position: [0, 5, 4.6], fov: 34 }} onCreated={({ camera }) => camera.lookAt(0, 0.25, 0)} style={{ touchAction: "pan-y" }}>
-      <ambientLight intensity={1.3} />
+    <Canvas shadows="percentage" frameloop="demand" dpr={[1, 3]} flat camera={{ position: [0, 5, 4.6], fov: 34 }} onCreated={({ camera }) => camera.lookAt(0, 0.25, 0)} style={{ touchAction: "pan-y" }}>
+      <ambientLight intensity={1.5} />
       <directionalLight castShadow position={[-3, 6, 2]} intensity={2} />
       <Key {...props} />
     </Canvas>

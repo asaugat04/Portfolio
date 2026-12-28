@@ -1,6 +1,6 @@
 "use client";
 
-import { Environment, Lightformer, RoundedBox } from "@react-three/drei";
+import { RoundedBox } from "@react-three/drei";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import { MathUtils, type Group, type Mesh, type MeshStandardMaterial } from "three";
@@ -157,7 +157,7 @@ function Vents({ color }: { color: string }) {
 function Device({ keys, activeIndex, focusedIndex, idle, theme, still, onPress, onKnob, onReady }: SceneProps) {
   const root = useRef<Group>(null);
   const screen = useRef<Mesh>(null);
-  const { invalidate, viewport } = useThree();
+  const { invalidate, viewport, gl, scene, camera, setFrameloop } = useThree();
   const colors = devicePalette[theme];
   const active = activeIndex === null ? null : keys[activeIndex];
   const keyGeometry = useMemo(() => createKeyGeometry(0.84, keyHeight, 0.84), []);
@@ -173,7 +173,18 @@ function Device({ keys, activeIndex, focusedIndex, idle, theme, still, onPress, 
     invalidate();
   }, [display, invalidate]);
 
-  useEffect(onReady, [onReady]);
+  // Shaders are prepared in the background, so the page never freezes for the first frame.
+  useEffect(() => {
+    let cancelled = false;
+    void gl.compileAsync(scene, camera).then(() => {
+      if (cancelled) return;
+      setFrameloop("demand");
+      onReady();
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [gl, scene, camera, setFrameloop, onReady]);
 
   // The device leans a little toward the pointer. Rendering stops once it has settled.
   useEffect(() => {
@@ -238,21 +249,24 @@ export default function DeviceScene(props: SceneProps) {
   return (
     <Canvas
       shadows="percentage"
-      frameloop="demand"
-      dpr={[1, 2]}
+      frameloop="never"
+      dpr={[1, 3]}
       // Tone mapping would wash out the brand colour.
       flat
       camera={{ position: [0, 6.7, 5.5], fov: 31 }}
-      onCreated={({ camera }) => camera.lookAt(0, -0.1, 0.1)}
+      onCreated={({ camera, gl }) => {
+        camera.lookAt(0, -0.1, 0.1);
+        gl.debug.checkShaderErrors = process.env.NODE_ENV === "development";
+      }}
       gl={{ antialias: true, powerPreference: "low-power" }}
       // Vertical swipes still scroll the page on a phone.
       style={{ touchAction: "pan-y" }}
     >
-      <ambientLight intensity={0.7} />
+      <ambientLight intensity={0.85} />
       <directionalLight
         castShadow
         position={[-3.5, 7, 2.5]}
-        intensity={1.75}
+        intensity={1.95}
         shadow-mapSize={[1024, 1024]}
         shadow-camera-left={-5}
         shadow-camera-right={5}
@@ -260,11 +274,8 @@ export default function DeviceScene(props: SceneProps) {
         shadow-camera-bottom={-5}
         shadow-radius={6}
       />
-      {/* Drawn here instead of downloading a photo of a studio. */}
-      <Environment resolution={128} frames={1}>
-        <Lightformer intensity={1.1} position={[0, 5, -3]} scale={[8, 2, 1]} />
-        <Lightformer intensity={0.7} position={[-5, 3, 2]} rotation-y={Math.PI / 2} scale={[5, 2, 1]} />
-      </Environment>
+      {/* A sky above and a floor below. An environment map looks the same here and takes a second to start on a slow phone. */}
+      <hemisphereLight args={["#ffffff", "#8a8a8a", 0.55]} />
       <Device {...props} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.36, 0]} receiveShadow>
         <planeGeometry args={[18, 18]} />

@@ -24,13 +24,8 @@ const useReducedMotion = () =>
     () => false,
   );
 
-function supportsWebGl() {
-  try {
-    return Boolean(document.createElement("canvas").getContext("webgl2"));
-  } catch {
-    return false;
-  }
-}
+// Asking for a real context here would cost as much as starting the scene. SceneBoundary handles a refusal.
+const supportsWebGl = () => "WebGL2RenderingContext" in window;
 
 /**
  * The buttons below are the real control. They are drawn as a flat device, and the 3D scene covers
@@ -128,7 +123,7 @@ function Readout({ item }: { item: DeviceKey }) {
       <ul className="flex flex-wrap justify-center gap-x-4">
         {item.projects.map((project) => (
           <li key={project.slug}>
-            <Link href={routes.project(project.slug)} className="inline-block py-2 font-semibold text-on-field underline underline-offset-4 hover:decoration-2">
+            <Link href={routes.project(project.slug)} className="inline-block py-3 font-semibold text-on-field underline underline-offset-4 hover:decoration-2">
               {project.title}
             </Link>
           </li>
