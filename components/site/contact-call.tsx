@@ -8,7 +8,7 @@ import { routes } from "@/config/routes";
 export function ContactCall({ email }: { email: string }) {
   if (usePathname() === routes.contact) return null;
   return (
-    <div data-over-keys className="w-fit">
+    <div className="w-fit">
       <h2 className="display text-[clamp(3rem,1rem+10vw,10rem)]">
         <Link href={routes.contact} className="underline decoration-brand decoration-[0.08em] underline-offset-[0.12em] hover:decoration-[0.16em]">
           Write to me
