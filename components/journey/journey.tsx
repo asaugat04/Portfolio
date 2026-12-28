@@ -40,16 +40,17 @@ export function Journey({ stops }: { stops: Stop[] }) {
   const [chosen, setChosen] = useState<number | null>(null);
   const [canRender, setCanRender] = useState(false);
   const [isReady, setIsReady] = useState(false);
+  const [hasFailed, setHasFailed] = useState(false);
   const [hasPlayed, setHasPlayed] = useState(false);
 
   useEffect(() => {
-    if (!supportsWebGl()) return;
+    const start = () => (supportsWebGl() ? setCanRender(true) : setHasFailed(true));
     // The page is readable first. The scene loads when the browser has nothing better to do.
     if ("requestIdleCallback" in window) {
-      const handle = requestIdleCallback(() => setCanRender(true), { timeout: 1500 });
+      const handle = requestIdleCallback(start, { timeout: 1500 });
       return () => cancelIdleCallback(handle);
     }
-    const handle = setTimeout(() => setCanRender(true), 300);
+    const handle = setTimeout(start, 300);
     return () => clearTimeout(handle);
   }, []);
 
@@ -66,6 +67,7 @@ export function Journey({ stops }: { stops: Stop[] }) {
   const showDrawing = useCallback(() => {
     setIsReady(false);
     setCanRender(false);
+    setHasFailed(true);
   }, []);
 
   const current = stops[stop];
@@ -76,8 +78,9 @@ export function Journey({ stops }: { stops: Stop[] }) {
     <div>
       {/* Never taller than the screen, so a phone held sideways shows all of it. */}
       <div className="relative mx-auto aspect-square max-w-[calc(100svh-7rem)] sm:aspect-[5/4] sm:max-w-[calc((100svh-9rem)*1.25)] floats:max-w-[calc((100svh-15rem)*1.25)]">
-        <div className={clsx("absolute inset-0 transition-opacity duration-300", isReady && "opacity-0")}>
-          <MountainMark />
+        <div className={clsx("absolute inset-0 transition-opacity duration-700", isReady && "opacity-0")}>
+          {/* Blurred, it is only a hint of what comes, so the change to the real scene is soft. */}
+          <div className={clsx("size-full transition-[filter] duration-500", !hasFailed && "blur-md sm:blur-lg")}><MountainMark /></div>
         </div>
         {canRender && (
           <SceneBoundary onError={showDrawing}>
@@ -98,9 +101,17 @@ export function Journey({ stops }: { stops: Stop[] }) {
       {current && (
         <div className="flex min-h-18 items-center justify-center gap-4 text-small text-field-mute">
           {stops.length > 1 && <StepButton label="Earlier job" isOff={isFirst} onClick={() => goTo(stop - 1)}><ArrowDown aria-hidden="true" size={20} /></StepButton>}
-          <div className="min-w-0 max-w-[34ch] text-center">
+          {/* One width, so the buttons stay under the finger however long a job title is. */}
+          <div className="min-w-0 max-w-68 flex-1 text-center">
             {/* Where the label has no room to float, the words stand here. */}
-            <div className={clsx("text-on-field", isReady && "floats:hidden")}><StopText stop={current} chosen={chosen} /></div>
+            <div className={clsx("grid items-center text-on-field", isReady && "floats:hidden")}>
+              {/* The other stops are there unseen, so the tallest one sets the height for all. */}
+              {stops.map((item, index) => (
+                <div key={index} className={clsx("[grid-area:1/1]", index !== stop && "invisible floats:hidden")}>
+                  <StopText stop={item} chosen={index === stop ? chosen : null} />
+                </div>
+              ))}
+            </div>
             {/* Gone after the first try. It keeps its room, so nothing jumps. */}
             {isReady && <p className={clsx("mt-1 text-xs transition-opacity duration-500 floats:mt-0", hasPlayed && "opacity-0")} aria-hidden="true">Drag the climber or the {theme === "dark" ? "moon" : "sun"}</p>}
           </div>

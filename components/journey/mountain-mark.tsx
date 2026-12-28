@@ -1,4 +1,4 @@
-/** A drawing of the mountain. It holds the place until the 3D one is ready, and stays if that never happens. */
+/** A drawing of the mountain. It holds the place, blurred, until the 3D one is ready, and turns sharp if that never happens. */
 export function MountainMark() {
   return (
     <svg viewBox="0 0 400 300" aria-hidden="true" className="size-full">
