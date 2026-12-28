@@ -6,7 +6,8 @@ import { NavLinks } from "./nav-links";
 import { ThemeKnob } from "./theme-knob";
 
 export async function Header() {
-  const { name } = await getProfile();
+  const { name, hashnodeHost } = await getProfile();
+  const hasBlog = Boolean(hashnodeHost);
   return (
     <header className="sticky top-0 z-40 bg-field text-on-field">
       <div className="shell flex h-18 items-center justify-between gap-4">
@@ -15,10 +16,10 @@ export async function Header() {
         </Link>
         <div className="flex items-center gap-1 md:gap-3">
           <nav aria-label="Main" className="hidden md:block">
-            <NavLinks className="flex items-center gap-1" />
+            <NavLinks hasBlog={hasBlog} className="flex items-center gap-1" />
           </nav>
           <ThemeKnob />
-          <MobileMenu />
+          <MobileMenu hasBlog={hasBlog} />
         </div>
       </div>
     </header>

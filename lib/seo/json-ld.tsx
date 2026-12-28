@@ -86,6 +86,32 @@ export const projectGraph = (project: Project) => ({
   ],
 });
 
+/** Work and Blog: a named list of links, in the order the page shows them. */
+export const listGraph = (type: "CollectionPage" | "Blog", name: string, path: string, items: { name: string; path: string }[]) => ({
+  "@graph": [
+    {
+      "@type": type,
+      name,
+      url: `${siteConfig.url}${path}`,
+      isPartOf: { "@id": siteId },
+      author: { "@id": personId },
+      ...(items.length > 0 && {
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: items.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.name, url: `${siteConfig.url}${item.path}` })),
+        },
+      }),
+    },
+    breadcrumb([{ name, path }]),
+  ],
+});
+
+export const resumeGraph = (profile: Profile, extra: Parameters<typeof personGraph>[1]) => ({
+  "@type": "ProfilePage",
+  url: `${siteConfig.url}${routes.resume}`,
+  mainEntity: personGraph(profile, extra),
+});
+
 export const postGraph = (post: Post, profile: Profile) => ({
   "@graph": [
     {

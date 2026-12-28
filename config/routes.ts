@@ -22,3 +22,6 @@ export const mainNavigation = [
 
 /** Next.js needs one example address per dynamic route at build time, even when there is no content yet. */
 export const placeholderSlug = "nothing-here-yet";
+
+/** Blog joins the menus once a Hashnode address is set in the dashboard. */
+export const navigation = (hasBlog: boolean) => mainNavigation.filter(({ href }) => hasBlog || href !== routes.blog);

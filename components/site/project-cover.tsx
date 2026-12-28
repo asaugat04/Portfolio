@@ -16,7 +16,7 @@ export function ProjectCover({ project, sizes, priority = false, className }: {
           <Image src={project.coverUrl} alt={project.coverAlt ?? ""} fill sizes={sizes} preload={priority} className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]" />
         ) : (
           <div aria-hidden="true" className="@container relative size-full bg-[#1a1a1a] text-white dark:bg-[#0d0d0d]">
-            <p className="display absolute inset-x-[6%] bottom-[8%] text-[clamp(1.5rem,13cqi,8rem)]">{project.title}</p>
+            <p className="display absolute inset-x-[6%] bottom-[8%] " style={{ fontSize: `min(13cqi, ${Math.floor(112 / longestWord(project.title))}cqi)` }}>{project.title}</p>
             <KeyRow />
           </div>
         )}
@@ -24,6 +24,9 @@ export function ProjectCover({ project, sizes, priority = false, className }: {
     </div>
   );
 }
+
+/** A long name gets smaller letters, so no word is ever broken in two. */
+const longestWord = (title: string) => Math.max(...title.split(/\s+/).map((word) => word.length));
 
 function KeyRow() {
   return (

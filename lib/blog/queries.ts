@@ -20,26 +20,33 @@ async function fetchPosts(host: string): Promise<Post[]> {
   return parseFeed(xml);
 }
 
-export async function getPosts(): Promise<Post[]> {
+type Feed = { posts: Post[]; isDown: boolean };
+
+export async function getFeed(): Promise<Feed> {
   "use cache";
   cacheTag(cacheTags.blog, cacheTags.content);
   const { hashnodeHost } = await getProfile();
   if (!hashnodeHost) {
     cacheLife("max");
-    return [];
+    return { posts: [], isDown: false };
   }
   try {
     const posts = await fetchPosts(hashnodeHost);
     cacheLife("hours");
-    return posts;
+    return { posts, isDown: false };
   } catch (error) {
     // Hashnode being down must not take the site down. Try again soon.
     console.error("Could not read the Hashnode feed:", error instanceof Error ? error.message : error);
     cacheLife("minutes");
-    return [];
+    return { posts: [], isDown: true };
   }
 }
 
+export const getPosts = async () => (await getFeed()).posts;
+
+/** Throws while the feed is down. "Not found" would tell search engines to drop a post that still exists. */
 export async function getPost(slug: string) {
-  return (await getPosts()).find((post) => post.slug === slug) ?? null;
+  const { posts, isDown } = await getFeed();
+  if (isDown) throw new Error("The blog feed is not answering");
+  return posts.find((post) => post.slug === slug) ?? null;
 }

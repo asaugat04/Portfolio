@@ -16,10 +16,9 @@ export function SingleKey({ className, ...props }: Omit<SingleKeyProps, "theme">
   const [canRender, setCanRender] = useState(false);
   useEffect(() => {
     let cancelled = false;
-    // Small screens hide it. Nothing 3D is downloaded until it has a size.
+    // Small screens hide it. Nothing 3D is downloaded or kept while it has no size.
     const observer = new ResizeObserver(([entry]) => {
-      if (entry.contentRect.width === 0) return;
-      observer.disconnect();
+      if (entry.contentRect.width === 0) return setCanRender(false);
       loadDeviceFont().then(() => !cancelled && setCanRender(true));
     });
     if (box.current) observer.observe(box.current);

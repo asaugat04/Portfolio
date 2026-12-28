@@ -24,8 +24,6 @@ export const profile: Prisma.ProfileCreateInput = {
   availability: "Open to a conversation about the right role or project",
   photoUrl: media["saugat-adhikari"].url,
   photoAlt: "Saugat Adhikari outdoors, arms folded, with green hills behind",
-  resumePublicId: "portfolio/document/saugat-adhikari-resume",
-  resumeUpdatedAt: new Date("2026-12-28T00:00:00.000Z"),
   githubUrl: "https://github.com/asaugat04",
   linkedinUrl: "https://www.linkedin.com/in/asaugat04/",
   facebookUrl: "https://www.facebook.com/asaugat04",

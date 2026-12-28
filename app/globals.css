@@ -64,7 +64,7 @@
   --text-body: 1.0625rem;
   --text-lead: clamp(1.1875rem, 1.05rem + 0.6vw, 1.5rem);
   --text-title: clamp(1.5rem, 1.2rem + 1.3vw, 2.25rem);
-  --text-display: clamp(2.375rem, 1.3rem + 4.4vw, 5.25rem);
+  --text-display: clamp(1.75rem, 0.9rem + 5.3vw, 5.25rem);
 
   --radius-key: 0.625rem;
   --radius-screen: 1.125rem;

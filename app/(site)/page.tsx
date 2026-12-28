@@ -26,10 +26,16 @@ export default async function HomePage() {
       <JsonLd data={homeGraph(profile, skills)} />
 
       <section className="bg-field text-on-field">
-        <div className="shell grid items-center gap-x-6 gap-y-4 pt-8 pb-12 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[1fr_1.12fr] lg:pt-4">
-          <div>
+        <div className="shell grid gap-x-6 pt-8 pb-12 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[1fr_1.12fr] lg:content-center lg:pt-4">
+          <div className="lg:self-end">
             <h1 className="display text-[clamp(2.75rem,1.4rem+5.6vw,6.75rem)]">{profile.name}</h1>
             <p className="heading mt-6 max-w-[24ch] text-title">{profile.headline}</p>
+          </div>
+          {/* Phones see the device right after the headline. Wide screens see it beside everything. */}
+          <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <Device keys={buildDeviceKeys(skills, projects)} name={profile.name.split(" ")[0]} role={profile.role} />
+          </div>
+          <div>
             <p className="mt-4 max-w-[52ch]">{profile.intro}</p>
             <div className="mt-9 flex flex-wrap gap-x-4 gap-y-5">
               <ButtonLink href={routes.work}>See the work</ButtonLink>
@@ -42,7 +48,6 @@ export default async function HomePage() {
               </p>
             )}
           </div>
-          <Device keys={buildDeviceKeys(skills, projects)} name={profile.name.split(" ")[0]} role={profile.role} />
         </div>
       </section>
 
@@ -80,7 +85,7 @@ export default async function HomePage() {
 
       <section aria-labelledby="about" className="shell band grid items-center gap-x-16 gap-y-10 md:grid-cols-[1fr_1.5fr]">
         {profile.photoUrl && (
-          <Image src={profile.photoUrl} alt={profile.photoAlt ?? profile.name} width={400} height={400} sizes="(min-width: 768px) 36vw, 90vw" className="aspect-square w-full max-w-md rounded-screen object-cover" />
+          <Image src={profile.photoUrl} alt={profile.photoAlt ?? profile.name} width={400} height={400} sizes="(min-width: 768px) 36vw, 90vw" className="aspect-square w-full max-w-sm rounded-screen object-cover" />
         )}
         <div>
           <h2 id="about" className="heading text-title">{profile.role} in {profile.location}</h2>
