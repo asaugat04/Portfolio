@@ -12,9 +12,6 @@
     "db:deploy": "prisma migrate deploy",
     "db:seed": "prisma db seed",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "node --import tsx --test tests/unit/*.test.ts",
-    "test:security": "NEXT_PUBLIC_SITE_URL=http://localhost:54850 next build && node --env-file=.env.local --import tsx --test tests/security/*.test.ts",
-    "verify": "node --import tsx verify/throttle.mjs",
     "postinstall": "prisma generate"
   },
   "dependencies": {
@@ -24,7 +21,6 @@
     "@hookform/resolvers": "^7.0.37",
     "@prisma/adapter-neon": "^7.10.1",
     "@prisma/client": "^7.10.1",
-    "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "better-auth": "^1.7.32",
     "cloudinary": "^2.12.1",
@@ -52,7 +48,6 @@
     "@types/three": "^0.188.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
-    "playwright": "^1.65.1",
     "prisma": "^7.10.1",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.16",

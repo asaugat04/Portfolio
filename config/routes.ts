@@ -12,7 +12,7 @@ export const routes = {
   admin: "/admin",
 } as const;
 
-export const mainNavigation = [
+const mainNavigation = [
   { label: "Work", href: routes.work },
   { label: "About", href: routes.about },
   { label: "Blog", href: routes.blog },

@@ -80,4 +80,3 @@ export type Project = Awaited<ReturnType<typeof getProjects>>[number];
 export type Experience = Awaited<ReturnType<typeof getExperience>>[number];
 export type Education = Awaited<ReturnType<typeof getEducation>>[number];
 export type Skill = Awaited<ReturnType<typeof getSkills>>[number];
-export type Certification = Awaited<ReturnType<typeof getCertifications>>[number];

@@ -30,7 +30,7 @@ const plain = (html: string) =>
 const imageHost = "cdn.hashnode.com";
 
 /** The feed is somebody else's HTML. Only plain article markup gets through. */
-export function cleanPostHtml(html: string) {
+function cleanPostHtml(html: string) {
   return sanitizeHtml(html, {
     allowedTags: [
       "p", "br", "hr", "h2", "h3", "h4", "h5", "ul", "ol", "li", "blockquote", "pre", "code", "strong", "em",

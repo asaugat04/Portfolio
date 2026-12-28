@@ -12,7 +12,7 @@ export function createRandom(seed: number) {
 }
 
 const simplex = new SimplexNoise({ random: createRandom(11) });
-export const islandRadius = 3.05;
+const islandRadius = 3.05;
 const summitHeight = 2.95;
 
 const path = new CatmullRomCurve3(

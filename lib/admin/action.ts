@@ -38,7 +38,7 @@ export function adminAction<S extends z.ZodType, T>(schema: S, run: (input: z.ou
   };
 }
 
-export class FieldErrors extends Error {
+class FieldErrors extends Error {
   constructor(readonly fields: Record<string, string>) {
     super("Invalid fields");
   }

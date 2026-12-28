@@ -3,7 +3,7 @@ import { requireAdmin } from "@/lib/auth/session";
 import { db } from "@/lib/db";
 import type { ResourceKey } from "./resources";
 
-export type AdminRecord = { id: string; position: number; isPublished: boolean } & Record<string, unknown>;
+type AdminRecord = { id: string; position: number; isPublished: boolean } & Record<string, unknown>;
 
 /** The part of a Prisma model the generic screens use. */
 type Table = {
