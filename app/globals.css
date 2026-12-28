@@ -194,6 +194,26 @@
   }
 }
 
+/* The trail lights up down to the middle of the screen. */
+@utility scroll-trail {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: scroll-trail linear both;
+      animation-timeline: view();
+      animation-range: entry 50% exit 50%;
+    }
+  }
+}
+
+@keyframes scroll-trail {
+  from {
+    clip-path: inset(-1rem -1rem 100%);
+  }
+  to {
+    clip-path: inset(-1rem -1rem -1rem);
+  }
+}
+
 @keyframes scroll-rise {
   from {
     opacity: 0;

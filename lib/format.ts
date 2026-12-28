@@ -11,3 +11,9 @@ export function formatPeriod(start: Date | null, end: Date | null, openEnded = f
 }
 
 export const paragraphs = (text: string) => text.split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
+
+/** Takes a short first sentence off a text, to set it large. A long one stays where it is. */
+export function splitOpening(text: string, longest = 70) {
+  const [, opening, rest] = text.match(/^(.+?[.!?])(?:\s+([\s\S]*))?$/) ?? [];
+  return opening && opening.length <= longest ? { opening, rest: rest ?? "" } : { opening: null, rest: text };
+}

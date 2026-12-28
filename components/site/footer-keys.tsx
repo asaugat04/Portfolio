@@ -6,12 +6,12 @@ import { siteConfig } from "@/config/site";
 type Key = { x: number; y: number; glow: number };
 type Wave = { x: number; y: number; startedAt: number };
 
-/** Barely lighter than the footer itself, so the keys stay a background. */
-const cap = [15, 15, 15];
-const skirt = "#030303";
+/** A little lighter than the footer itself, so the keys stay a background. */
+const cap = [20, 20, 20];
+const skirt = "#010101";
 const lit = [1, 3, 5].map((start) => parseInt(siteConfig.brandColor.slice(start, start + 2), 16));
-/** The most yellow a key ever gets. */
-const brightest = 0.15;
+/** The most yellow a key ever gets. Words over it stay readable up to here. */
+const brightest = 0.45;
 const reach = 150;
 const waveSpeed = 0.75;
 const waveWidth = 80;
