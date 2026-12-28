@@ -3,7 +3,12 @@ export const siteConfig = {
   locale: "en_US",
   language: "en",
   brandColor: "#ffc200",
-  analyticsId: process.env.NEXT_PUBLIC_GA_ID || undefined,
+} as const;
+
+/** Vercel sets both of these while it builds. Visits to a computer or a preview never count in Google Analytics. */
+export const analyticsConfig = {
+  googleId: process.env.VERCEL_ENV === "production" ? "G-5CZP95N89G" : undefined,
+  isOnVercel: process.env.VERCEL === "1",
 } as const;
 
 export const themeConfig = {
