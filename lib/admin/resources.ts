@@ -148,7 +148,7 @@ export const profileFields: readonly Field[] = [
   { name: "role", label: "Role", type: "text", max: 50, required: true },
   { name: "headline", label: "Headline", type: "text", max: 90, required: true, help: "The sentence under your name on the home page." },
   { name: "intro", label: "Introduction", type: "textarea", max: 320, required: true },
-  { name: "about", label: "About you", type: "textarea", max: 2400, required: true, help: "Leave an empty line between paragraphs." },
+  { name: "about", label: "About you", type: "textarea", max: 2400, required: true, help: "The first sentence is the big headline on the About page, if it has at most 70 characters. Leave an empty line between paragraphs." },
   { name: "now", label: "What you are doing now", type: "textarea", max: 400 },
   { name: "photoUrl", label: "Photo", type: "image" },
   { name: "photoAlt", label: "Describe the photo", type: "text", max: 160 },
