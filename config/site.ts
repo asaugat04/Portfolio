@@ -11,11 +11,21 @@ export const themeConfig = {
   colors: { light: "#ffffff", dark: "#080808" },
 } as const;
 
+/** The beat machine on the home page. Its 3 by 3 pad fits exactly nine keys. */
 export const deviceConfig = {
-  /** The 3D device has a 3 by 3 pad. More keys would need a different object. */
-  maxKeys: 9,
-  maxProjectsOnScreen: 3,
+  keys: 9,
+  /** Beats per minute. */
+  tempo: { min: 60, max: 200, step: 10, initial: 120 },
 } as const;
+
+/** Options for Lenis, which smooths the mouse wheel on the public pages. */
+export const scrollConfig = {
+  autoRaf: true,
+  lerp: 0.11,
+  anchors: true,
+  allowNestedScroll: true,
+  stopInertiaOnNavigate: true,
+};
 
 export const homeConfig = {
   featuredProjects: 4,

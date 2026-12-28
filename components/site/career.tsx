@@ -1,7 +1,7 @@
 import type { Education, Experience } from "@/lib/content/queries";
 import { formatPeriod } from "@/lib/format";
 
-const rowClass = "grid gap-x-10 gap-y-2 py-9 first:pt-0 last:pb-0 md:grid-cols-[13rem_1fr]";
+const rowClass = "grid gap-x-10 gap-y-2 scroll-rise py-9 first:pt-0 last:pb-0 md:grid-cols-[13rem_1fr]";
 
 export function ExperienceList({ items }: { items: Experience[] }) {
   return (

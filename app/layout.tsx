@@ -1,14 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Funnel_Display, Funnel_Sans } from "next/font/google";
 import { siteConfig, themeConfig } from "@/config/site";
 import { themeScript } from "@/lib/theme/script";
 import "./globals.css";
 
-const archivo = Archivo({
-  subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
-});
+const display = Funnel_Display({ subsets: ["latin"], variable: "--font-funnel-display" });
+const body = Funnel_Sans({ subsets: ["latin"], variable: "--font-funnel-sans" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -24,7 +21,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang={siteConfig.language} data-theme="light" className={`${archivo.variable} antialiased`} suppressHydrationWarning>
+    <html lang={siteConfig.language} data-theme="light" className={`${display.variable} ${body.variable} antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

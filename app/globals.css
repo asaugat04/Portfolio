@@ -58,13 +58,14 @@
   --color-danger: var(--danger);
   --color-ok: var(--ok);
 
-  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-sans: var(--font-funnel-sans), system-ui, sans-serif;
+  --font-display: var(--font-funnel-display), system-ui, sans-serif;
 
   --text-small: 0.9375rem;
   --text-body: 1.0625rem;
   --text-lead: clamp(1.1875rem, 1.05rem + 0.6vw, 1.5rem);
   --text-title: clamp(1.5rem, 1.2rem + 1.3vw, 2.25rem);
-  --text-display: clamp(1.75rem, 0.9rem + 5.3vw, 5.25rem);
+  --text-display: clamp(2rem, 1rem + 5.8vw, 6rem);
 
   --radius-key: 0.625rem;
   --radius-screen: 1.125rem;
@@ -121,14 +122,14 @@
 }
 
 @utility display {
-  font-stretch: 125%;
+  font-family: var(--font-display);
   font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+  line-height: 0.96;
+  letter-spacing: -0.025em;
 }
 
 @utility heading {
-  font-stretch: 112%;
+  font-family: var(--font-display);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.02em;
@@ -153,6 +154,62 @@
   text-underline-offset: 0.2em;
   &:hover {
     text-decoration-thickness: 0.32em;
+  }
+}
+
+/* Scroll animations. The browser ties them to the scroll position, so they need no script and run backwards too.
+   A browser without them shows everything in place. Printing and reduced motion skip them. */
+@utility scroll-rise {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: scroll-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(100%, 16rem);
+    }
+  }
+}
+
+/* A key coming up out of its socket: cards and covers. */
+@utility scroll-key {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      transform-origin: 50% 100%;
+      animation: scroll-key linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(100%, 26rem);
+    }
+  }
+}
+
+/* The picture drifts inside its frame while the frame crosses the screen. */
+@utility scroll-drift {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: scroll-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes scroll-rise {
+  from {
+    opacity: 0;
+    transform: translateY(2.25rem);
+  }
+}
+
+@keyframes scroll-key {
+  from {
+    transform: perspective(70rem) translateY(3rem) rotateX(-14deg) scale(0.94);
+  }
+}
+
+@keyframes scroll-drift {
+  from {
+    transform: scale(1.1) translateY(-3%);
+  }
+  to {
+    transform: scale(1.1) translateY(3%);
   }
 }
 
@@ -233,7 +290,7 @@
     }
     :is(h2, h3, h4, h5) {
       margin-top: 2em;
-      font-stretch: 112%;
+      font-family: var(--font-display);
       font-weight: 700;
       line-height: 1.2;
       letter-spacing: -0.015em;

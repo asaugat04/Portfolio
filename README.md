@@ -39,7 +39,7 @@ The seed only fills an empty database. Running it again changes nothing.
 ```bash
 npm run lint
 npm run typecheck
-npm test                # blog cleaning, form rules, device keys
+npm test                # blog cleaning, form rules, beat machine
 npm run verify          # contact form limit, every reachable state
 npm run test:security   # builds, starts and attacks the real app on port 54850
 ```

@@ -7,7 +7,7 @@ export function PostList({ posts, headingLevel: Heading = "h2" }: { posts: Post[
   return (
     <ul className="divide-y divide-line border-y border-line">
       {posts.map((post) => (
-        <li key={post.slug} className="group relative grid gap-x-10 gap-y-2 py-8 md:grid-cols-[12rem_1fr]">
+        <li key={post.slug} className="scroll-rise group relative grid gap-x-10 gap-y-2 py-8 md:grid-cols-[12rem_1fr]">
           <p className="text-small text-mute">
             <time dateTime={post.publishedAt}>{formatDay(new Date(post.publishedAt))}</time>
             <span className="block">{post.minutes} min read</span>
