@@ -1,6 +1,7 @@
 import { routes } from "@/config/routes";
 import { siteConfig } from "@/config/site";
-import type { Post } from "@/lib/blog/feed";
+import type { Post } from "@/lib/blog/queries";
+import { postShareImage } from "@/lib/seo/metadata";
 import type { Education, Experience, Profile, Project, Skill } from "@/lib/content/queries";
 
 const personId = `${siteConfig.url}/#person`;
@@ -25,7 +26,6 @@ export const socialLinks = (profile: Profile) =>
     { label: "X", href: profile.xUrl },
     { label: "Facebook", href: profile.facebookUrl },
     { label: "Instagram", href: profile.instagramUrl },
-    { label: "Hashnode", href: profile.hashnodeHost ? `https://${profile.hashnodeHost}` : null },
   ].filter((link): link is { label: string; href: string } => Boolean(link.href));
 
 export function personGraph(profile: Profile, extra?: { experience?: Experience[]; education?: Education[]; skills?: Skill[] }) {
@@ -117,11 +117,18 @@ export const postGraph = (post: Post, profile: Profile) => ({
     {
       "@type": "BlogPosting",
       headline: post.title,
-      description: post.excerpt,
-      datePublished: post.publishedAt,
-      mainEntityOfPage: post.url,
+      description: post.seoDescription ?? post.excerpt,
+      datePublished: post.publishedAt.toISOString(),
+      dateModified: post.updatedAt.toISOString(),
+      mainEntityOfPage: post.canonical,
+      url: post.canonical,
+      isPartOf: { "@id": siteId },
+      inLanguage: siteConfig.language,
+      wordCount: post.words,
+      ...(post.tags.length > 0 && { keywords: post.tags.join(", ") }),
       author: { "@type": "Person", "@id": personId, name: profile.name, url: siteConfig.url },
-      ...(post.coverUrl && { image: post.coverUrl }),
+      publisher: { "@id": personId },
+      image: postShareImage(post),
     },
     breadcrumb([
       { name: "Blog", path: routes.blog },

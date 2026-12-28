@@ -23,7 +23,7 @@ The seed only fills an empty database. Running it again changes nothing.
 | Folder | Holds |
 |---|---|
 | `config/` | Every constant: routes, limits, security headers, cache tags, environment |
-| `lib/` | Logic: content queries, dashboard rules, sign in, uploads, blog feed, SEO |
+| `lib/` | Logic: content queries, dashboard rules, sign in, uploads, blog, SEO |
 | `components/` | `site`, `admin`, `journey` (the 3D mountain), `key` (the 3D key), `ui` |
 | `app/` | Routes only |
 | `prisma/` | Schema, migrations, seed |
@@ -52,4 +52,6 @@ npm run typecheck
 
 ## Blog
 
-Create a blog on Hashnode, then enter its address (like `name.hashnode.dev`) under Contact details. Posts come from the blog's RSS feed and refresh every hour, or at once with "Check for new posts". Their canonical address stays on Hashnode, so search engines do not see a copy.
+Posts are written under Blog in the dashboard and stored in the database as HTML. `lib/blog/html.ts` cleans that HTML every time it is shown. Saving a post updates the site at once.
+
+The editor takes Markdown: type it, paste it, or import a `.md` file. A post keeps its old addresses after a rename, and each one redirects to the current page. Feed readers use `/rss.xml`.

@@ -8,4 +8,4 @@ export function proxy(request: NextRequest) {
   return NextResponse.redirect(new URL(routes.login, request.url));
 }
 
-export const config = { matcher: ["/admin/:path*"] };
+export const config = { matcher: ["/admin/:path*", "/preview/:path*"] };

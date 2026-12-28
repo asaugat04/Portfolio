@@ -14,7 +14,7 @@ import { runAction } from "./run-action";
 
 export type ListItem = { id: string; title: string; detail: string; isPublished: boolean };
 
-export function RecordList({ resource, items }: { resource: ResourceKey; items: ListItem[] }) {
+export function RecordList({ resource, items, canReorder = true }: { resource: ResourceKey; items: ListItem[]; canReorder?: boolean }) {
   const id = useId();
   const [, startTransition] = useTransition();
   const [shown, setShown] = useOptimistic(items);
@@ -46,20 +46,22 @@ export function RecordList({ resource, items }: { resource: ResourceKey; items: 
     <DndContext id={id} sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
       <SortableContext items={shown} strategy={verticalListSortingStrategy}>
         <ul className="grid grid-cols-[minmax(0,1fr)] gap-2.5">
-          {shown.map((item) => <Row key={item.id} item={item} href={adminScreens.record(resource, item.id)} onToggle={() => toggle(item)} />)}
+          {shown.map((item) => <Row key={item.id} item={item} canReorder={canReorder} href={adminScreens.record(resource, item.id)} onToggle={() => toggle(item)} />)}
         </ul>
       </SortableContext>
     </DndContext>
   );
 }
 
-function Row({ item, href, onToggle }: { item: ListItem; href: string; onToggle: () => void }) {
+function Row({ item, canReorder, href, onToggle }: { item: ListItem; canReorder: boolean; href: string; onToggle: () => void }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: item.id });
   return (
-    <li ref={setNodeRef} style={{ transform: CSS.Translate.toString(transform), transition }} className={clsx("relative flex items-center gap-2 rounded-key bg-panel p-2 pr-3", isDragging && "z-10 shadow-xl")}>
-      <button type="button" aria-label={`Move ${item.title}`} className="grid size-11 shrink-0 cursor-grab touch-none place-items-center text-mute" {...attributes} {...listeners}>
-        <GripVertical aria-hidden="true" size={20} />
-      </button>
+    <li ref={setNodeRef} style={{ transform: CSS.Translate.toString(transform), transition }} className={clsx("relative flex items-center gap-2 rounded-key bg-panel p-2 pr-3", !canReorder && "pl-4", isDragging && "z-10 shadow-xl")}>
+      {canReorder && (
+        <button type="button" aria-label={`Move ${item.title}`} className="grid size-11 shrink-0 cursor-grab touch-none place-items-center text-mute" {...attributes} {...listeners}>
+          <GripVertical aria-hidden="true" size={20} />
+        </button>
+      )}
       <Link href={href} className="min-w-0 flex-1 rounded-key py-1.5 underline-offset-4 hover:underline">
         <span className="block truncate font-semibold">{item.title}</span>
         <span className="block truncate text-small text-mute">{item.detail}</span>

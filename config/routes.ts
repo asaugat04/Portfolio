@@ -5,12 +5,16 @@ export const routes = {
   project: (slug: string) => `/work/${slug}` as const,
   blog: "/blog",
   post: (slug: string) => `/blog/${slug}` as const,
+  feed: "/rss.xml",
   resume: "/resume",
   resumeFile: "/resume/download",
   contact: "/contact",
   login: "/login",
   admin: "/admin",
 } as const;
+
+/** Links to the resume on the previous site. Search engines and other sites may still use them. */
+export const oldResumeLinks = ["/assets/resume.pdf", "/api/resume"] as const;
 
 const mainNavigation = [
   { label: "Work", href: routes.work },
@@ -23,5 +27,5 @@ const mainNavigation = [
 /** Next.js needs one example address per dynamic route at build time, even when there is no content yet. */
 export const placeholderSlug = "nothing-here-yet";
 
-/** Blog joins the menus once a Hashnode address is set in the dashboard. */
+/** Blog joins the menus once the first post is published. */
 export const navigation = (hasBlog: boolean) => mainNavigation.filter(({ href }) => hasBlog || href !== routes.blog);

@@ -26,6 +26,7 @@ export default async function ResourcePage({ params }: PageProps<"/admin/[resour
         <>
           <RecordList
             resource={key}
+            canReorder={!resource.dateField}
             items={records.map((record) => ({
               id: record.id,
               title: String(record[resource.titleField] ?? ""),
@@ -33,7 +34,7 @@ export default async function ResourcePage({ params }: PageProps<"/admin/[resour
               isPublished: record.isPublished,
             }))}
           />
-          <p className="mt-4 text-small text-mute">Drag the handle to change the order on the site.</p>
+          {!resource.dateField && <p className="mt-4 text-small text-mute">Drag the handle to change the order on the site.</p>}
         </>
       )}
     </>

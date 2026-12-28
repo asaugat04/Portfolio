@@ -11,6 +11,7 @@ import { contactFields, getResource, profileFields, seoFields, type ResourceKey 
 import { ConfirmButton } from "./confirm-button";
 import { RecordForm } from "./record-form";
 import { runAction } from "./run-action";
+import { SearchPreview } from "./search-preview";
 
 export function RecordEditor({ resource, id, title, values, media }: {
   resource: ResourceKey;
@@ -22,6 +23,7 @@ export function RecordEditor({ resource, id, title, values, media }: {
   const router = useRouter();
   const { fields, singular } = getResource(resource);
   const list = adminScreens.list(resource);
+  const isPost = resource === "posts";
   return (
     <RecordForm
       fields={fields}
@@ -29,7 +31,9 @@ export function RecordEditor({ resource, id, title, values, media }: {
       media={media}
       submitLabel={id ? "Save changes" : `Add ${singular}`}
       savedMessage={id ? "Changes saved" : "Added"}
-      returnTo={id ? undefined : list}
+      returnTo={id ? undefined : (saved) => (isPost ? adminScreens.record(resource, (saved as { id: string }).id) : list)}
+      draftKey={isPost ? `draft:${resource}:${id ?? "new"}` : undefined}
+      footnote={isPost ? (inputs) => <SearchPreview inputs={inputs} /> : undefined}
       save={(input) => saveRecord({ resource, id, values: input })}
       extra={
         id && (
@@ -39,7 +43,9 @@ export function RecordEditor({ resource, id, title, values, media }: {
             detail="It disappears from the site at once. This cannot be undone. To hide it instead, turn off “Show on the site”."
             onConfirm={async () => {
               const result = await runAction(() => deleteRecord({ resource, id }), "Deleted");
-              if (result.ok) router.push(list);
+              if (!result.ok) return;
+              localStorage.removeItem(`draft:${resource}:${id}`);
+              router.push(list);
             }}
           />
         )

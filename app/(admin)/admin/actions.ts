@@ -9,6 +9,7 @@ import { buildSchema } from "@/lib/admin/fields";
 import { tableFor } from "@/lib/admin/repository";
 import { contactFields, getResource, profileFields, resourceKeys, seoFields } from "@/lib/admin/resources";
 import { db } from "@/lib/db";
+import { publishPost, savePost, type PostInput } from "@/lib/blog/save";
 import { deleteAsset, signUpload, verifyUpload } from "@/lib/media/cloudinary";
 
 const id = z.string().min(1).max(64);
@@ -27,6 +28,11 @@ export const saveRecord = adminAction(
   z.object({ resource, id: id.nullable(), values }),
   async (input) => {
     const data = parseFields(buildSchema(getResource(input.resource).fields), input.values);
+    if (input.resource === "posts") {
+      const saved = await savePost(input.id, data as PostInput);
+      publish();
+      return saved;
+    }
     const table = tableFor(input.resource);
     if (input.id) {
       await table.update({ where: { id: input.id }, data });
@@ -47,7 +53,8 @@ export const deleteRecord = adminAction(z.object({ resource, id }), async (input
 });
 
 export const setPublished = adminAction(z.object({ resource, id, isPublished: z.boolean() }), async (input) => {
-  await tableFor(input.resource).update({ where: { id: input.id }, data: { isPublished: input.isPublished } });
+  if (input.resource === "posts" && input.isPublished) await publishPost(input.id);
+  else await tableFor(input.resource).update({ where: { id: input.id }, data: { isPublished: input.isPublished } });
   publish();
 });
 
@@ -79,10 +86,6 @@ export const savePageSeo = adminAction(z.object({ key: z.enum(seoPageKeys), valu
   const data = parseFields(buildSchema(seoFields), input.values) as SeoValues;
   await db.pageSeo.upsert({ where: { key: input.key }, create: { ...data, key: input.key }, update: data });
   publish();
-});
-
-export const refreshBlog = adminAction(z.null(), async () => {
-  updateTag(cacheTags.blog);
 });
 
 // ---------------------------------------------------------------- uploads
@@ -125,14 +128,16 @@ function toActionError(error: unknown): never {
 }
 
 async function findImageUse(url: string) {
-  const [profile, project, certification, seo] = await Promise.all([
+  const [profile, project, post, certification, seo] = await Promise.all([
     db.profile.findFirst({ where: { photoUrl: url } }),
     db.project.findFirst({ where: { coverUrl: url } }),
+    db.post.findFirst({ where: { OR: [{ coverUrl: url }, { shareImageUrl: url }, { body: { contains: url } }] } }),
     db.certification.findFirst({ where: { imageUrl: url } }),
     db.pageSeo.findFirst({ where: { imageUrl: url } }),
   ]);
   if (profile) return "your profile";
   if (project) return `the project “${project.title}”`;
+  if (post) return `the post “${post.title}”`;
   if (certification) return `the certification “${certification.title}”`;
   if (seo) return "a page's share image";
   return null;

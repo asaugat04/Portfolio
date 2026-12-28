@@ -33,7 +33,7 @@ async function getText(type: string, slug: string) {
 async function renderImage(type: string, slug: string) {
   "use cache";
   cacheLife("max");
-  cacheTag(cacheTags.content, cacheTags.blog);
+  cacheTag(cacheTags.content);
   const text = await getText(type, slug);
   if (!text) return null;
   const [display, body] = await Promise.all([font("funnel-display-800.ttf"), font("funnel-sans-500.ttf")]);

@@ -3,12 +3,13 @@ import { FooterKeys } from "./footer-keys";
 import { ContactCall } from "./contact-call";
 import { ExternalLink } from "@/components/ui/external-link";
 import { navigation } from "@/config/routes";
+import { getPosts } from "@/lib/blog/queries";
 import { getProfile } from "@/lib/content/queries";
 import { socialLinks } from "@/lib/seo/json-ld";
 
 /** Always black, so the light page also ends in black and yellow. */
 export async function Footer() {
-  const profile = await getProfile();
+  const [profile, posts] = await Promise.all([getProfile(), getPosts()]);
   const linkClass = "inline-block min-w-11 py-3 font-semibold underline-offset-4 hover:underline";
   return (
     <footer data-theme="dark" className="relative overflow-clip bg-field text-on-field">
@@ -18,7 +19,7 @@ export async function Footer() {
         <div className="flex flex-wrap justify-between gap-x-12 gap-y-2 text-small">
           <nav aria-label="Footer">
             <ul className="flex flex-wrap gap-x-6">
-              {navigation(Boolean(profile.hashnodeHost)).map(({ label, href }) => (
+              {navigation(posts.length > 0).map(({ label, href }) => (
                 <li key={href}>
                   <Link href={href} className={linkClass}>{label}</Link>
                 </li>

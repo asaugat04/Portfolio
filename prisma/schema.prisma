@@ -32,7 +32,6 @@ model Profile {
   facebookUrl     String?
   instagramUrl    String?
   xUrl            String?
-  hashnodeHost    String?
   updatedAt       DateTime  @updatedAt
 }
 
@@ -121,6 +120,31 @@ model Project {
   updatedAt      DateTime @updatedAt
 
   @@index([isPublished, position])
+}
+
+model Post {
+  id             String    @id @default(cuid())
+  slug           String    @unique
+  /// Addresses the post had while it was public. They redirect to the current one.
+  previousSlugs  String[]
+  title          String
+  excerpt        String?
+  /// HTML from the editor. lib/blog/html.ts cleans it before it is shown.
+  body           String
+  coverUrl       String?
+  coverAlt       String?
+  tags           String[]
+  /// Empty until the post is first published.
+  publishedAt    DateTime?
+  seoTitle       String?
+  seoDescription String?
+  shareImageUrl  String?
+  canonicalUrl   String?
+  isPublished    Boolean   @default(false)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([isPublished, publishedAt])
 }
 
 model Service {

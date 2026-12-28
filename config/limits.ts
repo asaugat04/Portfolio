@@ -25,6 +25,9 @@ export const contactLimits = {
 } as const;
 
 export const blogLimits = {
-  timeoutMs: 8000,
-  maxFeedBytes: 5 * MB,
+  /** Characters of HTML, room for about 20,000 words. */
+  body: 200_000,
+  wordsPerMinute: 220,
+  /** Used when a post has no summary of its own. */
+  excerpt: 200,
 } as const;
