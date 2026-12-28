@@ -3,7 +3,7 @@ import { formatPeriod } from "@/lib/format";
 
 type ExperienceInput = { id: string; role: string; company: string; startDate: Date; endDate: Date | null };
 
-export type Job = { id: string; role: string; company: string; period: string };
+type Job = { id: string; role: string; company: string; period: string };
 
 /** A place on the trail. `more` counts the jobs that belong here and are not listed. */
 export type Stop = { id: string; kind: "camp" | "older" | "summit"; jobs: Job[]; more: number };

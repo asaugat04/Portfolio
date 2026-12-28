@@ -32,19 +32,14 @@ The seed only fills an empty database. Running it again changes nothing.
 
 **To add a field to the dashboard**, add the column in `prisma/schema.prisma`, run `npm run db:migrate -- --name what_changed` and `npm run db:generate`, then add one line to `lib/admin/resources.ts`. The form, its validation and the save follow from that line.
 
-**To add a dashboard action**, wrap it in `adminAction`. It checks the session. The security tests find new actions by themselves and fail if one is not guarded.
+**To add a dashboard action**, wrap it in `adminAction`. It checks the session.
 
 ## Checks
 
 ```bash
 npm run lint
 npm run typecheck
-npm test                # blog cleaning, form rules, jobs on the mountain
-npm run verify          # contact form limit, every reachable state
-npm run test:security   # builds, starts and attacks the real app on port 54850
 ```
-
-`test:security` uses the database in `.env.local` and removes the rows it adds. While it runs, a test project is public for a few seconds. Once the site is live, point `DATABASE_URL` at a separate Neon branch first. It never sends email. It leaves a build made for port 54850, so run `npm run build` again before `npm start`.
 
 ## Before going live
 

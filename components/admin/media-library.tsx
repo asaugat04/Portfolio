@@ -11,7 +11,7 @@ import { ConfirmButton } from "./confirm-button";
 import { runAction } from "./run-action";
 import { acceptFor, uploadFile } from "./upload";
 
-export function UploadButton({ onUploaded }: { onUploaded: (item: MediaItem) => void }) {
+function UploadButton({ onUploaded }: { onUploaded: (item: MediaItem) => void }) {
   const input = useRef<HTMLInputElement>(null);
   const [isBusy, setIsBusy] = useState(false);
   return (
