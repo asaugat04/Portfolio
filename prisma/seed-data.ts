@@ -12,9 +12,9 @@ export const profile: Prisma.ProfileCreateInput = {
   intro:
     "Three years of React, Next.js and TypeScript in production, with NestJS and PostgreSQL behind them. I lead the web platform at Online Notes Nepal, where students read, practise and sit mock tests.",
   about: [
-    "I build the tools behind the site. I have made several page builders and content systems that let people who do not write code change their own pages without breaking them.",
-    "Today I lead the web platform at Online Notes Nepal: the public site, the student dashboard and the CMS behind both. Before that, at Dome Infosys, I shipped recruitment, healthcare and restaurant software for clients.",
-    "Early on I also taught programming, and it still helps. Explaining code to beginners is a quick way to find out what you only think you understand.",
+    "I build software, front to back. Most days that means React, Next.js and TypeScript on the screen, with NestJS and PostgreSQL behind it.",
+    "Today I lead the web platform at Online Notes Nepal. Before that, at Dome Infosys, I shipped software for recruitment, healthcare and restaurant clients.",
+    "The part I enjoy most is making complex things simple to use, for people who write code and people who do not.",
   ].join("\n\n"),
   now: "Leading the web platform at Online Notes Nepal and mentoring its frontend developers.",
   location: "Kathmandu, Nepal",

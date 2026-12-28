@@ -14,7 +14,7 @@ export const seoPages = {
     path: routes.about,
     title: "About",
     description:
-      "Saugat Adhikari builds page builders, content systems and web platforms: experience, education, skills and certifications.",
+      "Saugat Adhikari is a software engineer in Kathmandu, Nepal. Experience, education, skills and certifications.",
   },
   work: {
     label: "Work",
