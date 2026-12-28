@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { AboutOpening } from "@/components/site/about-opening";
 import { EducationList, ExperienceList } from "@/components/site/career";
-import { PageHeading } from "@/components/site/page-heading";
 import { getCertifications, getEducation, getExperience, getProfile, getSkills } from "@/lib/content/queries";
 import { groupSkills } from "@/lib/content/group-skills";
-import { formatMonth, paragraphs } from "@/lib/format";
+import { formatMonth } from "@/lib/format";
 import { JsonLd, personGraph } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
 
@@ -18,16 +18,7 @@ export default async function AboutPage() {
   return (
     <>
       <JsonLd data={{ "@type": "ProfilePage", mainEntity: personGraph(profile, { experience, education, skills }) }} />
-      <PageHeading title="About" />
-
-      <div className="shell band grid items-start gap-x-16 gap-y-10 lg:grid-cols-[1.5fr_1fr]">
-        <div className="grid max-w-[60ch] gap-6 text-lead">
-          {paragraphs(profile.about).map((text) => <p key={text}>{text}</p>)}
-        </div>
-        {profile.photoUrl && (
-          <Image src={profile.photoUrl} alt={profile.photoAlt ?? profile.name} width={400} height={400} preload sizes="(min-width: 1024px) 34vw, 90vw" className="aspect-square w-full max-w-sm rounded-screen object-cover lg:-mt-48 lg:justify-self-end" />
-        )}
-      </div>
+      <AboutOpening name={profile.name} about={profile.about} photoUrl={profile.photoUrl} photoAlt={profile.photoAlt} />
 
       {experience.length > 0 && (
         <section aria-labelledby="experience" className="bg-panel">
