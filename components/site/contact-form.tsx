@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { sendMessage } from "@/app/(site)/contact/actions";
-import { SingleKey } from "@/components/device/single-key";
+import { SingleKey } from "@/components/key/single-key";
 import { Button } from "@/components/ui/button";
 import { FieldShell, TextArea, TextInput } from "@/components/ui/field";
 import { contactSchema, type ContactValues } from "@/lib/contact/schema";

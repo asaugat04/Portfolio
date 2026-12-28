@@ -11,11 +11,12 @@ export const themeConfig = {
   colors: { light: "#ffffff", dark: "#080808" },
 } as const;
 
-/** The beat machine on the home page. Its 3 by 3 pad fits exactly nine keys. */
-export const deviceConfig = {
-  keys: 9,
-  /** Beats per minute. */
-  tempo: { min: 60, max: 200, step: 10, initial: 120 },
+/** The mountain on the home page. The limits keep it readable however many jobs there are. */
+export const journeyConfig = {
+  /** Past jobs with a camp of their own. Older ones share the first camp. */
+  maxCamps: 6,
+  /** Current jobs with a flag on the summit. */
+  maxSummitJobs: 3,
 } as const;
 
 /** Options for Lenis, which smooths the mouse wheel on the public pages. */

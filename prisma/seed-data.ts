@@ -20,8 +20,6 @@ export const profile: Prisma.ProfileCreateInput = {
   location: "Kathmandu, Nepal",
   email: "asaugat04@gmail.com",
   phone: "+977 981-4057843",
-  isAvailable: true,
-  availability: "Open to a conversation about the right role or project",
   photoUrl: media["saugat-adhikari"].url,
   photoAlt: "Saugat Adhikari outdoors, arms folded, with green hills behind",
   githubUrl: "https://github.com/asaugat04",

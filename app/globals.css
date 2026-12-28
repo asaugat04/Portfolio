@@ -237,6 +237,23 @@
   }
 }
 
+[data-theme-fade] :is(body, header, section, footer, h1, h2, h3, p, a, button, span) {
+  transition:
+    background-color 500ms,
+    color 500ms;
+}
+
+/* The night sky behind the hero. Each layer of stars breathes at its own pace. */
+@utility twinkle {
+  animation: twinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.35;
+  }
+}
+
 /* The theme change opens from the control that caused it. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
