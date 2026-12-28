@@ -14,7 +14,7 @@ export const seoPages = {
     path: routes.about,
     title: "About",
     description:
-      "How Saugat Adhikari went from teaching C++ to leading a learning platform: experience, education, skills and certifications.",
+      "Saugat Adhikari builds page builders, content systems and web platforms: experience, education, skills and certifications.",
   },
   work: {
     label: "Work",
