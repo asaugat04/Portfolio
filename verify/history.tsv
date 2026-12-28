@@ -1,0 +1,21 @@
+ts	id	event	commit	hash	note	result
+2026-12-28T08:26:45Z	contact-throttle	add	97651f5	b49da8691fb14fe2	A visitor never sends more than the limit in one window, and can always send again once the window ends	unchecked
+2026-12-28T08:26:45Z	contact-throttle	run	97651f5	b49da8691fb14fe2	exit 1, 0.1 s	broken
+2026-12-28T08:29:00Z	contact-throttle	run	97651f5	b49da8691fb14fe2	exit 0, 0.1 s	holds
+2026-12-28T08:29:03Z	contact-throttle	mutate	97651f5	b49da8691fb14fe2	killed 16, survived 0, invalid 0. 16 planted. Report in verify/mutation/contact-throttle.txt	killed 16 of 16
+2026-12-28T08:33:34Z	waived-app	waive	97651f5		Layout and copy. Behaviour is covered by tests/security and the screen runs	waived
+2026-12-28T08:33:34Z	waived-components	waive	97651f5		Layout and copy. Behaviour is covered by tests/security and the screen runs	waived
+2026-12-28T08:33:34Z	waived-config	waive	97651f5		Constants, seed facts and one redirect. The security suite checks every dashboard address and header	waived
+2026-12-28T08:33:34Z	waived-prisma	waive	97651f5		Constants, seed facts and one redirect. The security suite checks every dashboard address and header	waived
+2026-12-28T08:33:34Z	waived-proxy-ts	waive	97651f5		Constants, seed facts and one redirect. The security suite checks every dashboard address and header	waived
+2026-12-28T08:33:34Z	waived-lib-admin	waive	97651f5		Queries and library calls. Rules are in tests/unit (22 cases) and tests/security (17 cases, shown to fail with the guards removed)	waived
+2026-12-28T08:33:34Z	waived-lib-auth	waive	97651f5		Queries and library calls. Rules are in tests/unit (22 cases) and tests/security (17 cases, shown to fail with the guards removed)	waived
+2026-12-28T08:33:34Z	waived-lib-blog	waive	97651f5		Queries and library calls. Rules are in tests/unit (22 cases) and tests/security (17 cases, shown to fail with the guards removed)	waived
+2026-12-28T08:33:34Z	waived-lib-content	waive	97651f5		Queries and library calls. Rules are in tests/unit (22 cases) and tests/security (17 cases, shown to fail with the guards removed)	waived
+2026-12-28T08:33:34Z	waived-lib-db-ts	waive	97651f5		Queries and library calls. Rules are in tests/unit (22 cases) and tests/security (17 cases, shown to fail with the guards removed)	waived
+2026-12-28T08:33:34Z	waived-lib-format-ts	waive	97651f5		Queries and library calls. Rules are in tests/unit (22 cases) and tests/security (17 cases, shown to fail with the guards removed)	waived
+2026-12-28T08:33:34Z	waived-lib-media	waive	97651f5		Queries and library calls. Rules are in tests/unit (22 cases) and tests/security (17 cases, shown to fail with the guards removed)	waived
+2026-12-28T08:33:34Z	waived-lib-seo	waive	97651f5		Queries and library calls. Rules are in tests/unit (22 cases) and tests/security (17 cases, shown to fail with the guards removed)	waived
+2026-12-28T08:33:34Z	waived-lib-theme	waive	97651f5		Queries and library calls. Rules are in tests/unit (22 cases) and tests/security (17 cases, shown to fail with the guards removed)	waived
+2026-12-28T08:33:34Z	waived-lib-contact-schema-ts	waive	97651f5		Queries and library calls. Rules are in tests/unit (22 cases) and tests/security (17 cases, shown to fail with the guards removed)	waived
+2026-12-28T08:33:34Z	waived-lib-contact-send-ts	waive	97651f5		Queries and library calls. Rules are in tests/unit (22 cases) and tests/security (17 cases, shown to fail with the guards removed)	waived

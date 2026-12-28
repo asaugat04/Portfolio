@@ -1,0 +1,31 @@
+$ node --import tsx verify/throttle.mjs
+mutate contact-throttle
+files lib/contact/throttle.ts
+planted 16 edits, every one this command can make here.
+killed    16. The check failed on a planted defect.
+survived  0. The check passed with the defect in place.
+invalid   0. The edit left code that does not parse, so it was not run.
+score     16 of 16 caught of the defects that ran, 100%.
+
+What this cannot show. A survivor is a defect the check did not notice, or an edit that changes nothing a person could see (an equivalent defect). Only a reader can tell which.
+A count is about the defects planted and says nothing about the ones that were not.
+Edits are single and come from a fixed list, so a defect that needs two is not measured.
+The automatic edits read JavaScript and TypeScript. --edits takes a list of edits for any other language.
+
+every defect
+  killed    lib/contact/throttle.ts:4  arithmetic: - becomes +. exit 1
+  killed    lib/contact/throttle.ts:4  compare: >= becomes >. exit 1
+  killed    lib/contact/throttle.ts:7  logic: || becomes &&. exit 1
+  killed    lib/contact/throttle.ts:7  logic: || becomes &&. exit 1
+  killed    lib/contact/throttle.ts:7  compare: < becomes <=. exit 1
+  killed    lib/contact/throttle.ts:12  condition: !canSend(window, now, limits) becomes true. exit 1
+  killed    lib/contact/throttle.ts:12  condition: !canSend(window, now, limits) becomes false. exit 1
+  killed    lib/contact/throttle.ts:12  throw: delete throw new RangeError("Too many messages");. exit 1
+  killed    lib/contact/throttle.ts:13  condition: !window || isExpired(window, now, limits) becomes true. exit 1
+  killed    lib/contact/throttle.ts:13  condition: !window || isExpired(window, now, limits) becomes false. exit 1
+  killed    lib/contact/throttle.ts:13  operand: delete !window ||. exit 1
+  killed    lib/contact/throttle.ts:13  operand: delete || isExpired(window, now, limits). exit 1
+  killed    lib/contact/throttle.ts:13  logic: || becomes &&. exit 1
+  killed    lib/contact/throttle.ts:13  number: 1 becomes 0. exit 1
+  killed    lib/contact/throttle.ts:14  arithmetic: + becomes -. exit 1
+  killed    lib/contact/throttle.ts:14  number: 1 becomes 0. exit 1
