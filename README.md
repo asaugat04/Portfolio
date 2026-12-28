@@ -1,42 +1,60 @@
-# Saugat's portfolio
+# Portfolio
 
-Next.js, TypeScript, Tailwind CSS, shadcn/ui, Better Auth, Prisma, Neon, Cloudinary, and Resend.
+Public site and private dashboard. Next.js 16, Prisma on Neon, Cloudinary, better-auth, three.js.
 
-## Setup
+## Run it
 
-Use Node.js 22.12+.
-
-```sh
-npm ci
-cp .env.example .env
-# Fill in every service value in .env.
-npm run db:generate
-npm run db:deploy
-npm run db:seed
-npm run admin:create
+```bash
 npm run dev
 ```
 
-Set `NEXT_PUBLIC_SITE_URL` to the actual origin, including the local port. Use Neon's pooled URL for `DATABASE_URL` and direct URL for `DIRECT_URL`. Generate `BETTER_AUTH_SECRET` and `RATE_LIMIT_SECRET` separately with `openssl rand -base64 32`.
+Open http://localhost:3000. The dashboard is at `/admin`.
 
-`ADMIN_PASSWORD` is used only to create the initial admin. Remove it from `.env` afterwards. Public registration is disabled; access is checked against `User.isAdmin` in Neon. The provisioning command does not replace existing admins.
+On a new machine, do this once first: copy `.env.example` to `.env.local` and fill it in, then
 
-The public site reads from Neon and caches the result between visits. Admin edits invalidate that cache. Original content exists only as seed data in `prisma/seed/content.ts`. Seeding skips existing IDs; running it again restores any deleted original entries. Existing images and résumé are served from `public/`; new files upload to Cloudinary when you save an entry. Managed files are removed after their last content reference is replaced or deleted. Failed cleanup is retained for retry on the next content change. Enable PDF delivery in Cloudinary if résumé links are blocked.
+```bash
+npm install && npm run db:deploy && npm run db:seed
+```
 
-## Structure
+The seed only fills an empty database. Running it again changes nothing.
 
-Each route has a `page.tsx` and its own `partials/`. Reused components belong in `src/components`; environment variables and routes are accessed through `src/constants`. Server Components call services directly; browser mutations use `src/lib/api/client.ts`.
+## Where things are
 
-Contact submissions are stored before email delivery. Failed notifications can be retried from the admin inbox.
+| Folder | Holds |
+|---|---|
+| `config/` | Every constant: routes, limits, security headers, cache tags, environment |
+| `lib/` | Logic: content queries, dashboard rules, sign in, uploads, blog feed, SEO |
+| `components/` | `site`, `admin`, `journey` (the 3D mountain), `key` (the 3D key), `ui` |
+| `app/` | Routes only |
+| `prisma/` | Schema, migrations, seed |
+
+**Colours** are the variables at the top of `app/globals.css`.
+
+**To add a field to the dashboard**, add the column in `prisma/schema.prisma`, run `npm run db:migrate -- --name what_changed` and `npm run db:generate`, then add one line to `lib/admin/resources.ts`. The form, its validation and the save follow from that line.
+
+**To add a dashboard action**, wrap it in `adminAction`. It checks the session. The security tests find new actions by themselves and fail if one is not guarded.
 
 ## Checks
 
-```sh
+```bash
 npm run lint
 npm run typecheck
-npm run build
+npm test                # blog cleaning, form rules, jobs on the mountain
+npm run verify          # contact form limit, every reachable state
+npm run test:security   # builds, starts and attacks the real app on port 54850
 ```
 
-## Vercel
+`test:security` uses the database in `.env.local` and removes the rows it adds. While it runs, a test project is public for a few seconds. Once the site is live, point `DATABASE_URL` at a separate Neon branch first. It never sends email. It leaves a build made for port 54850, so run `npm run build` again before `npm start`.
 
-Configure the environment variables, set `NEXT_PUBLIC_SITE_URL=https://asaugat.com.np`, and use `npm run build`. Apply migrations, seed, and provision the admin against the production database before publishing. Use a separate Neon branch for preview deployments.
+## Before going live
+
+1. Change the dashboard password under Account.
+2. Make new Neon, Cloudinary and Resend keys and put them in the host's settings.
+3. Make a new `BETTER_AUTH_SECRET` with `openssl rand -base64 32`.
+4. Set `NEXT_PUBLIC_SITE_URL` to the real address. Share images, the sitemap and sign in depend on it.
+5. Host it on Vercel, or behind a proxy that overwrites `x-real-ip` and `x-forwarded-for`. The sign in and contact limits count by visitor address. On your own server, run `npm run build` before a restart, or pages can show content from the last build until they refresh.
+6. Submit `/sitemap.xml` in Google Search Console.
+
+## Blog
+
+Create a blog on Hashnode, then enter its address (like `name.hashnode.dev`) under Contact details. Posts come from the blog's RSS feed and refresh every hour, or at once with "Check for new posts". Their canonical address stays on Hashnode, so search engines do not see a copy.
