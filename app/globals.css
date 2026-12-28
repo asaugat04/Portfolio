@@ -2,6 +2,9 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* Room for the label that floats over the mountain. Without it, the same words stand under the mountain. */
+@custom-variant floats (@media (min-width: 64rem) and (min-height: 48rem));
+
 /* Room for two columns: a wide screen, or a phone held sideways. */
 @custom-variant split {
   @media (min-width: 64rem), (min-width: 40rem) and (max-height: 31.25rem) and (orientation: landscape) {
