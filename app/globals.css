@@ -218,3 +218,86 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Articles arrive as HTML from Hashnode, so they are styled by element. */
+@layer components {
+  .prose {
+    max-width: 68ch;
+    font-size: 1.125rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+
+    > * + * {
+      margin-top: 1.4em;
+    }
+    :is(h2, h3, h4, h5) {
+      margin-top: 2em;
+      font-stretch: 112%;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-size: 1.75rem;
+    }
+    h3 {
+      font-size: 1.375rem;
+    }
+    a {
+      text-decoration: underline;
+      text-decoration-color: var(--brand);
+      text-decoration-thickness: 0.16em;
+      text-underline-offset: 0.2em;
+    }
+    ul,
+    ol {
+      padding-left: 1.4em;
+    }
+    ul {
+      list-style: disc;
+    }
+    ol {
+      list-style: decimal;
+    }
+    li + li {
+      margin-top: 0.5em;
+    }
+    blockquote {
+      padding-left: 1.25em;
+      border-left: 0.3em solid var(--brand);
+    }
+    code {
+      padding: 0.1em 0.35em;
+      border-radius: 0.3em;
+      background: var(--panel);
+      font-size: 0.9em;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 1.25rem;
+      border-radius: var(--radius-key);
+      background: #17191c;
+      color: #f4f5f5;
+      line-height: 1.55;
+      overflow-wrap: normal;
+    }
+    pre code {
+      padding: 0;
+      background: none;
+    }
+    img {
+      height: auto;
+      border-radius: var(--radius-key);
+    }
+    table {
+      display: block;
+      overflow-x: auto;
+    }
+    th,
+    td {
+      padding: 0.5rem 0.875rem;
+      border: 1px solid var(--line);
+      text-align: left;
+    }
+  }
+}

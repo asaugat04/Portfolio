@@ -1,0 +1,39 @@
+import clsx from "clsx";
+import Image from "next/image";
+import type { Project } from "@/lib/content/queries";
+
+/** A photo of the product, or a drawn cover when there is none yet. */
+export function ProjectCover({ project, sizes, priority = false, className }: {
+  project: Pick<Project, "title" | "kind" | "coverUrl" | "coverAlt">;
+  sizes: string;
+  priority?: boolean;
+  className?: string;
+}) {
+  return (
+    <div className={clsx("relative aspect-[8/5] overflow-hidden rounded-screen bg-[#17191c] p-[2.2%]", className)}>
+      <div className="relative size-full overflow-hidden rounded-[0.625rem]">
+        {project.coverUrl ? (
+          <Image src={project.coverUrl} alt={project.coverAlt ?? ""} fill sizes={sizes} preload={priority} className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]" />
+        ) : (
+          <div aria-hidden="true" className="@container relative size-full bg-brand text-on-brand">
+            <p className="display absolute inset-x-[6%] bottom-[8%] text-[clamp(1.5rem,13cqi,8rem)]">{project.title}</p>
+            <KeyRow />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function KeyRow() {
+  return (
+    <svg viewBox="0 0 220 60" className="absolute top-[8%] right-[6%] w-[38%]" fill="none">
+      {[0, 1, 2].map((index) => (
+        <g key={index} transform={`translate(${index * 74 + 4} 4)`}>
+          <rect width="60" height="54" rx="9" fill={index === 1 ? "#1d1f23" : "#a87f00"} />
+          <rect x="6" y="3" width="48" height="40" rx="7" fill={index === 1 ? "#3a3f47" : "#f4f5f5"} />
+        </g>
+      ))}
+    </svg>
+  );
+}

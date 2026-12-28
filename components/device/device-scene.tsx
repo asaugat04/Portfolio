@@ -28,12 +28,9 @@ const restY = 0.52;
 const pressedY = 0.33;
 const settle = 0.0015;
 
-function useDisposable<T extends { dispose(): void }>(create: () => T, deps: unknown[]) {
-  // The caller lists what the texture or geometry is drawn from.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const value = useMemo(create, deps);
-  useEffect(() => () => value.dispose(), [value]);
-  return value;
+/** Three.js keeps textures and geometry on the GPU until they are released by hand. */
+function useDispose(resource: { dispose(): void }) {
+  useEffect(() => () => resource.dispose(), [resource]);
 }
 
 function Keycap({
@@ -52,10 +49,9 @@ function Keycap({
   const isHeld = useRef(false);
   const invalidate = useThree((state) => state.invalidate);
   const colors = devicePalette[theme];
-  const legend = useDisposable(
-    () => legendTexture(item.label, isActive ? colors.activeLegend : colors.legend),
-    [item.label, isActive, theme],
-  );
+  const legendColor = isActive ? colors.activeLegend : colors.legend;
+  const legend = useMemo(() => legendTexture(item.label, legendColor), [item.label, legendColor]);
+  useDispose(legend);
   const startsAt = useRef<number | null>(null);
 
   useEffect(() => invalidate(), [isActive, isFocused, theme, invalidate]);
@@ -164,8 +160,13 @@ function Device({ keys, activeIndex, focusedIndex, idle, theme, still, onPress, 
   const { invalidate, viewport } = useThree();
   const colors = devicePalette[theme];
   const active = activeIndex === null ? null : keys[activeIndex];
-  const keyGeometry = useDisposable(() => createKeyGeometry(0.84, keyHeight, 0.84), []);
-  const display = useDisposable(() => screenTexture(active, idle), [active, idle.title, idle.line]);
+  const keyGeometry = useMemo(() => createKeyGeometry(0.84, keyHeight, 0.84), []);
+  useDispose(keyGeometry);
+  const display = useMemo(
+    () => screenTexture(active, { title: idle.title, line: idle.line }),
+    [active, idle.title, idle.line],
+  );
+  useDispose(display);
 
   useEffect(() => {
     if (screen.current) (screen.current.material as MeshStandardMaterial).needsUpdate = true;

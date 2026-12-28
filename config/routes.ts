@@ -19,3 +19,6 @@ export const mainNavigation = [
   { label: "Resume", href: routes.resume },
   { label: "Contact", href: routes.contact },
 ] as const;
+
+/** Next.js needs one example address per dynamic route at build time, even when there is no content yet. */
+export const placeholderSlug = "nothing-here-yet";
