@@ -12,6 +12,9 @@ export const routes = {
   admin: "/admin",
 } as const;
 
+/** Links to the resume on the previous site. Search engines and other sites may still use them. */
+export const oldResumeLinks = ["/assets/resume.pdf", "/api/resume"] as const;
+
 const mainNavigation = [
   { label: "Work", href: routes.work },
   { label: "About", href: routes.about },
