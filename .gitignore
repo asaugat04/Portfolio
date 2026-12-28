@@ -43,3 +43,6 @@ next-env.d.ts
 
 # generated
 /lib/generated/
+
+# The resume on the site is the one uploaded in the dashboard. This copy would never be updated.
+/public/resume.pdf

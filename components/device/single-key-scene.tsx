@@ -4,6 +4,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import { MathUtils, type Group } from "three";
 import type { Theme } from "@/lib/theme/use-theme";
+import { siteConfig } from "@/config/site";
 import { createKeyGeometry } from "./key-geometry";
 import { legendTexture } from "./textures";
 
@@ -14,8 +15,8 @@ function Key({ label, isDown, tone, theme, onPress }: SingleKeyProps) {
   const root = useRef<Group>(null);
   const isHeld = useRef(false);
   const invalidate = useThree((state) => state.invalidate);
-  const color = tone === "brand" ? "#ffc200" : theme === "dark" ? "#ffc200" : "#242424";
-  const legendColor = color === "#ffc200" ? "#121212" : "#ffffff";
+  const color = tone === "brand" ? siteConfig.brandColor : theme === "dark" ? siteConfig.brandColor : "#242424";
+  const legendColor = color === siteConfig.brandColor ? "#121212" : "#ffffff";
   const geometry = useMemo(() => createKeyGeometry(2.3, 1.05, 2.3, 0.78), []);
   const legend = useMemo(() => legendTexture(label, legendColor), [label, legendColor]);
 
