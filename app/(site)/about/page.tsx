@@ -32,7 +32,7 @@ export default async function AboutPage() {
       {experience.length > 0 && (
         <section aria-labelledby="experience" className="bg-panel">
           <div className="shell band">
-            <h2 id="experience" className="display mb-14 text-display">Experience</h2>
+            <h2 id="experience" className="scroll-rise display mb-14 text-display">Experience</h2>
             <ExperienceList items={experience} />
           </div>
         </section>
@@ -40,10 +40,10 @@ export default async function AboutPage() {
 
       {skills.length > 0 && (
         <section aria-labelledby="skills" className="shell band">
-          <h2 id="skills" className="display text-display">Skills</h2>
+          <h2 id="skills" className="scroll-rise display text-display">Skills</h2>
           <dl className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {groupSkills(skills).map(({ group, names }) => (
-              <div key={group}>
+              <div key={group} className="scroll-rise">
                 <dt className="heading text-lead">{group}</dt>
                 <dd className="mt-4 flex flex-wrap gap-x-2 gap-y-2.5">
                   {names.map((name) => (
@@ -59,7 +59,7 @@ export default async function AboutPage() {
       {education.length > 0 && (
         <section aria-labelledby="education" className="bg-panel">
           <div className="shell band">
-            <h2 id="education" className="display mb-14 text-display">Education</h2>
+            <h2 id="education" className="scroll-rise display mb-14 text-display">Education</h2>
             <EducationList items={education} />
           </div>
         </section>
@@ -67,12 +67,12 @@ export default async function AboutPage() {
 
       {certifications.length > 0 && (
         <section aria-labelledby="certifications" className="shell band">
-          <h2 id="certifications" className="display text-display">Certifications</h2>
+          <h2 id="certifications" className="scroll-rise display text-display">Certifications</h2>
           <ul className="mt-12 grid gap-x-10 gap-y-12 md:grid-cols-2">
             {certifications.map((item) => (
               <li key={item.id}>
                 {item.imageUrl && (
-                  <a href={item.imageUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open the ${item.title} certificate`} className="block overflow-hidden rounded-screen bg-panel p-2.5">
+                  <a href={item.imageUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open the ${item.title} certificate`} className="scroll-key block overflow-clip rounded-screen bg-panel p-2.5">
                     <Image src={item.imageUrl} alt="" width={800} height={560} sizes="(min-width: 768px) 45vw, 90vw" className="aspect-[10/7] w-full rounded-key object-cover" />
                   </a>
                 )}

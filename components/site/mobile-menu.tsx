@@ -16,6 +16,7 @@ export function MobileMenu({ hasBlog }: { hasBlog: boolean }) {
       <dialog
         ref={dialog}
         aria-label="Menu"
+        data-lenis-prevent
         onClick={(event) => event.target === event.currentTarget && close()}
         className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-field text-on-field"
       >

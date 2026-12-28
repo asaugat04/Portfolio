@@ -36,7 +36,7 @@ async function renderImage(type: string, slug: string) {
   cacheTag(cacheTags.content, cacheTags.blog);
   const text = await getText(type, slug);
   if (!text) return null;
-  const [display, body] = await Promise.all([font("archivo-expanded-800.ttf"), font("archivo-500.ttf")]);
+  const [display, body] = await Promise.all([font("funnel-display-800.ttf"), font("funnel-sans-500.ttf")]);
   const titleSize = text.title.length > 60 ? 60 : text.title.length > 28 ? 80 : 116;
   const image = new ImageResponse(
     (

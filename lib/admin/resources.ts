@@ -1,4 +1,3 @@
-import { deviceConfig } from "@/config/site";
 import type { Field } from "./fields";
 
 export const skillGroups = ["Languages", "Frontend", "Backend", "Database", "Tools", "Ways of working"] as const;
@@ -37,7 +36,7 @@ export const resources = {
       { name: "role", label: "Your part", type: "textarea", max: 400 },
       { name: "highlights", label: "What you built", type: "list", style: "lines", max: 240, maxItems: 10, help: "One per line." },
       { name: "outcome", label: "What came of it", type: "textarea", max: 600 },
-      { name: "technologies", label: "Built with", type: "list", style: "tags", max: 30, maxItems: 14, help: "Separate with commas. Names that match a skill light up on the device." },
+      { name: "technologies", label: "Built with", type: "list", style: "tags", max: 30, maxItems: 14, help: "Separate with commas." },
       { name: "year", label: "Year", type: "number", min: 2000, max: 2100 },
       { name: "liveUrl", label: "Live address", type: "url" },
       { name: "repoUrl", label: "Code address", type: "url" },
@@ -87,14 +86,12 @@ export const resources = {
   skills: {
     label: "Skills",
     singular: "skill",
-    description: `The first ${deviceConfig.maxKeys} marked “Put on the device” become its keys.`,
+    description: "Shown in groups on About and Resume.",
     titleField: "name",
     detailField: "group",
     fields: [
       { name: "name", label: "Name", type: "text", max: 30, required: true },
       { name: "group", label: "Group", type: "select", options: skillGroups, required: true },
-      { name: "onDevice", label: "Put on the device", type: "switch", help: "Becomes a key in the 3D object on the home page." },
-      { name: "keyLabel", label: "Key legend", type: "text", max: 5, help: "Up to 5 letters, like TS. Leave empty to shorten the name." },
       published,
     ],
   },

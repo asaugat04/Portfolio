@@ -74,8 +74,6 @@ model Skill {
   name        String   @unique
   group       String
   /// Short legend printed on the keycap of the 3D device.
-  keyLabel    String?
-  onDevice    Boolean  @default(false)
   position    Int      @default(0)
   isPublished Boolean  @default(true)
   updatedAt   DateTime @updatedAt

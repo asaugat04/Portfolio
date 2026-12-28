@@ -11,7 +11,7 @@ export function ProjectCard({ project, wide = false, headingLevel: Heading = "h3
 }) {
   return (
     <article className={clsx("group relative", wide && "grid items-end gap-x-10 lg:grid-cols-[2fr_1fr]")}>
-      <ProjectCover project={project} sizes={wide ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 768px) 45vw, 100vw"} />
+      <ProjectCover className="scroll-key" project={project} sizes={wide ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 768px) 45vw, 100vw"} />
       <div className="mt-5 lg:pb-3">
         <Heading className="heading text-title">
           {/* The whole card is the target, with one link for screen readers. */}

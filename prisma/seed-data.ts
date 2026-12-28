@@ -103,18 +103,6 @@ export const education: Prisma.EducationCreateManyInput[] = [
 
 const skill = (group: string, names: string[]) => names.map((name) => ({ name, group }));
 
-const deviceKeys: Record<string, string> = {
-  React: "React",
-  "Next.js": "Next",
-  TypeScript: "TS",
-  NestJS: "Nest",
-  PostgreSQL: "PG",
-  "Tailwind CSS": "TW",
-  "Redux Toolkit": "RTK",
-  TypeORM: "ORM",
-  MySQL: "SQL",
-};
-
 export const skills: Prisma.SkillCreateManyInput[] = [
   ...skill("Frontend", ["React", "Next.js"]),
   ...skill("Languages", ["TypeScript"]),
@@ -128,7 +116,7 @@ export const skills: Prisma.SkillCreateManyInput[] = [
   ...skill("Backend", ["Node.js", "Express"]),
   ...skill("Tools", ["Docker", "Git", "Turborepo", "Figma"]),
   ...skill("Ways of working", ["Agile", "Scrum", "Kanban"]),
-].map((item) => ({ ...item, onDevice: item.name in deviceKeys, keyLabel: deviceKeys[item.name] ?? null }));
+];
 
 export const certifications: Prisma.CertificationCreateManyInput[] = [
   {

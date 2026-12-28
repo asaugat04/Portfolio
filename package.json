@@ -30,6 +30,7 @@
     "cloudinary": "^2.12.1",
     "clsx": "^2.1.1",
     "fast-xml-parser": "^5.12.2",
+    "lenis": "^1.3.32",
     "lucide-react": "^1.96.0",
     "next": "16.5.3",
     "react": "19.3.1",

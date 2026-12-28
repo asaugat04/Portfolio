@@ -94,7 +94,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
         <nav aria-label="Next project" className="bg-panel">
           <div className="shell band">
             <p className="font-semibold text-mute">Next project</p>
-            <Link href={routes.project(next.slug)} prefetch className="display mt-2 inline-block text-display decoration-brand decoration-[0.08em] underline-offset-[0.12em] hover:underline">
+            <Link href={routes.project(next.slug)} prefetch className="scroll-rise display mt-2 inline-block text-display decoration-brand decoration-[0.08em] underline-offset-[0.12em] hover:underline">
               {next.title}
             </Link>
           </div>
@@ -106,7 +106,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
 
 function Part({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section>
+    <section className="scroll-rise">
       <h2 className="heading text-title">{title}</h2>
       <div className="mt-4 grid max-w-[62ch] gap-4 text-lead">{children}</div>
     </section>

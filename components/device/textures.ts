@@ -1,9 +1,8 @@
 import { CanvasTexture, SRGBColorSpace } from "three";
-import { deviceConfig, siteConfig } from "@/config/site";
-import type { DeviceKey } from "@/lib/content/device";
+import { siteConfig } from "@/config/site";
 
 const fontFamily = () =>
-  getComputedStyle(document.documentElement).getPropertyValue("--font-archivo").trim() || "sans-serif";
+  getComputedStyle(document.documentElement).getPropertyValue("--font-funnel-display").trim() || "sans-serif";
 
 /** Canvas text falls back silently, so the font has to be ready before anything is drawn. */
 export const loadDeviceFont = () =>
@@ -38,23 +37,16 @@ function fitText(context: CanvasRenderingContext2D, value: string, max: number) 
   return `${short.trimEnd()}…`;
 }
 
-export const screenTexture = (active: DeviceKey | null, idle: { title: string; line: string }) =>
-  draw(768, 480, (context) => {
-    context.fillStyle = "#0b0b0b";
-    context.fillRect(0, 0, 768, 480);
-    context.fillStyle = siteConfig.brandColor;
-    context.textBaseline = "alphabetic";
-    context.font = `800 92px ${fontFamily()}`;
-    context.fillText(fitText(context, active?.name ?? idle.title, 672), 48, 134);
+export type ScreenText = { title: string; line: string };
 
-    context.fillStyle = "#f4f5f5";
-    context.font = `500 46px ${fontFamily()}`;
-    const shown = active?.projects.slice(0, deviceConfig.maxProjectsOnScreen) ?? [];
-    const rest = (active?.projects.length ?? 0) - shown.length;
-    const lines = active
-      ? shown.length
-        ? [...shown.map((project) => project.title), ...(rest > 0 ? [`and ${rest} more`] : [])]
-        : ["Used day to day"]
-      : [idle.line];
-    lines.forEach((line, index) => context.fillText(fitText(context, line, 672), 48, 228 + index * 64));
+export const screenTexture = ({ title, line }: ScreenText) =>
+  draw(768, 384, (context) => {
+    context.fillStyle = "#0b0b0b";
+    context.fillRect(0, 0, 768, 384);
+    context.fillStyle = siteConfig.brandColor;
+    context.font = `800 96px ${fontFamily()}`;
+    context.fillText(fitText(context, title, 672), 48, 172);
+    context.fillStyle = "#f4f4f4";
+    context.font = `500 50px ${fontFamily()}`;
+    context.fillText(fitText(context, line, 672), 48, 262);
   });

@@ -3,69 +3,77 @@
 import { RoundedBox } from "@react-three/drei";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
-import { MathUtils, type Group, type Mesh, type MeshStandardMaterial } from "three";
-import type { DeviceKey } from "@/lib/content/device";
+import { MathUtils, Matrix4, type Group, type Mesh } from "three";
+import { siteConfig } from "@/config/site";
+import { tempoAt, tempoPosition, type Pattern } from "@/lib/device/beat";
 import type { Theme } from "@/lib/theme/use-theme";
 import { createKeyGeometry } from "./key-geometry";
 import { devicePalette } from "./palette";
-import { legendTexture, screenTexture } from "./textures";
+import { screenTexture, type ScreenText } from "./textures";
 
 type SceneProps = {
-  keys: DeviceKey[];
-  activeIndex: number | null;
-  focusedIndex: number | null;
-  /** The browser took the graphics away. */
-  onLost: () => void;
-  idle: { title: string; line: string };
+  pattern: Pattern;
+  /** The key the loop is on, or -1 when nothing plays. */
+  step: number;
+  tempo: number;
+  /** What the keyboard is on: a key, or the speed slider. */
+  focus: number | "tempo" | null;
+  /** Words for the screen. Without any, the screen shows the beat. */
+  text: ScreenText | null;
   theme: Theme;
   still: boolean;
-  onPress: (index: number) => void;
+  onPress: (key: number) => void;
+  onTempo: (tempo: number) => void;
   onKnob: (origin: { x: number; y: number }) => void;
   onReady: () => void;
+  /** The browser took the graphics away. */
+  onLost: () => void;
 };
 
 const keyPitch = 0.94;
 const keyHeight = 0.42;
 const restY = 0.52;
 const pressedY = 0.33;
+const litY = 0.41;
+const jumpY = 0.74;
 const settle = 0.0015;
+const slideLength = 1.72;
+
+const setCursor = (cursor: "pointer" | "") => {
+  document.body.style.cursor = cursor;
+};
 
 /** Three.js keeps textures and geometry on the GPU until they are released by hand. */
 function useDispose(resource: { dispose(): void }) {
   useEffect(() => () => resource.dispose(), [resource]);
 }
 
-function Keycap({
-  item, index, isActive, isFocused, theme, still, geometry, onPress,
-}: {
-  item: DeviceKey;
+function Keycap({ index, isOn, isPlaying, isFocused, theme, still, geometry, onPress }: {
   index: number;
-  isActive: boolean;
+  isOn: boolean;
+  isPlaying: boolean;
   isFocused: boolean;
   theme: Theme;
   still: boolean;
   geometry: ReturnType<typeof createKeyGeometry>;
-  onPress: (index: number) => void;
+  onPress: (key: number) => void;
 }) {
   const group = useRef<Group>(null);
   const isHeld = useRef(false);
+  const startsAt = useRef<number | null>(null);
   const invalidate = useThree((state) => state.invalidate);
   const colors = devicePalette[theme];
-  const legendColor = isActive ? colors.activeLegend : colors.legend;
-  const legend = useMemo(() => legendTexture(item.label, legendColor), [item.label, legendColor]);
-  useDispose(legend);
-  const startsAt = useRef<number | null>(null);
 
-  useEffect(() => invalidate(), [isActive, isFocused, theme, invalidate]);
+  useEffect(() => invalidate(), [isOn, isPlaying, isFocused, theme, invalidate]);
 
   useFrame((state, delta) => {
     if (!group.current) return;
     startsAt.current ??= state.clock.elapsedTime + index * 0.055;
     // On load each key drops into its socket, one after the other.
     const waiting = !still && state.clock.elapsedTime < startsAt.current;
-    const target = waiting ? restY + 1.7 : isHeld.current ? pressedY : isActive ? pressedY + 0.07 : isFocused ? restY + 0.1 : restY;
+    const target = waiting ? restY + 1.7 : isHeld.current ? pressedY : isPlaying && !still ? jumpY : isOn ? litY : restY;
     const current = group.current.position.y;
-    const next = still ? target : MathUtils.damp(current, target, 17, Math.min(delta, 0.05));
+    const next = still ? target : MathUtils.damp(current, target, isPlaying ? 30 : 15, Math.min(delta, 0.05));
     group.current.position.y = Math.abs(next - target) < settle ? target : next;
     if (waiting || group.current.position.y !== target) state.invalidate();
   });
@@ -87,10 +95,10 @@ function Keycap({
       onPointerUp={release}
       onPointerOver={(event: ThreeEvent<PointerEvent>) => {
         event.stopPropagation();
-        document.body.style.cursor = "pointer";
+        setCursor("pointer");
       }}
       onPointerOut={() => {
-        document.body.style.cursor = "";
+        setCursor("");
         release();
       }}
       onClick={(event: ThreeEvent<MouseEvent>) => {
@@ -100,16 +108,135 @@ function Keycap({
     >
       {isFocused && (
         <mesh geometry={geometry} position={[0, -0.1, 0]} scale={[1.2, 0.9, 1.2]}>
-          <meshBasicMaterial color={colors.active} toneMapped={false} />
+          <meshBasicMaterial color={isOn ? "#ffffff" : siteConfig.brandColor} toneMapped={false} />
         </mesh>
       )}
       <mesh geometry={geometry} castShadow receiveShadow>
-        <meshStandardMaterial color={isActive ? colors.active : colors.cap} roughness={0.5} />
+        <meshStandardMaterial color={isOn ? colors.active : colors.cap} roughness={0.5} />
       </mesh>
-      <mesh position={[0, keyHeight / 2 + 0.003, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[0.6, 0.6]} />
-        <meshBasicMaterial map={legend} transparent toneMapped={false} />
+    </group>
+  );
+}
+
+/** One bar for each key. A lit key throws its bar up when the loop reaches it. */
+function Bars({ pattern, step, still }: Pick<SceneProps, "pattern" | "step" | "still">) {
+  const bars = useRef<(Mesh | null)[]>([]);
+  const invalidate = useThree((state) => state.invalidate);
+  useEffect(() => invalidate(), [pattern, step, invalidate]);
+
+  useFrame((state, delta) => {
+    bars.current.forEach((bar, index) => {
+      if (!bar) return;
+      const target = !pattern[index] ? 0.06 : index === step ? 1 : 0.24;
+      const next = still ? target : MathUtils.damp(bar.scale.y, target, index === step ? 32 : 7, Math.min(delta, 0.05));
+      bar.scale.y = Math.abs(next - target) < settle ? target : next;
+      bar.position.y = -0.4 + bar.scale.y * 0.4;
+      if (bar.scale.y !== target) state.invalidate();
+    });
+  });
+
+  return pattern.map((isOn, index) => (
+    <mesh key={index} ref={(mesh) => void (bars.current[index] = mesh)} position={[(index - 4) * 0.2, -0.4, 0.004]} scale={[1, 0.06, 1]}>
+      <planeGeometry args={[0.13, 0.8]} />
+      <meshBasicMaterial color={isOn ? siteConfig.brandColor : index === step ? "#8a8a8a" : "#3a3a3a"} toneMapped={false} />
+    </mesh>
+  ));
+}
+
+function Screen({ text, ...beat }: Pick<SceneProps, "text" | "pattern" | "step" | "still">) {
+  const invalidate = useThree((state) => state.invalidate);
+  return (
+    <group position={[1.56, 0.33, -0.92]}>
+      <RoundedBox args={[2.2, 0.1, 1.18]} radius={0.045} receiveShadow>
+        <meshStandardMaterial color="#0b0b0b" roughness={0.3} />
+      </RoundedBox>
+      <group position={[0, 0.054, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        {text ? <Words key={`${text.title} ${text.line}`} text={text} invalidate={invalidate} /> : <Bars {...beat} />}
+      </group>
+    </group>
+  );
+}
+
+function Words({ text, invalidate }: { text: ScreenText; invalidate: () => void }) {
+  const texture = useMemo(() => screenTexture(text), [text]);
+  useDispose(texture);
+  useEffect(() => invalidate(), [texture, invalidate]);
+  return (
+    <mesh>
+      <planeGeometry args={[2.04, 1.02]} />
+      <meshBasicMaterial map={texture} toneMapped={false} />
+    </mesh>
+  );
+}
+
+/** Slides sideways, because an up and down drag on a phone scrolls the page. */
+function Slider({ tempo, isFocused, theme, still, onTempo }: Pick<SceneProps, "tempo" | "theme" | "still" | "onTempo"> & { isFocused: boolean }) {
+  const track = useRef<Group>(null);
+  const thumb = useRef<Group>(null);
+  const isDragging = useRef(false);
+  const invalidate = useThree((state) => state.invalidate);
+  const colors = devicePalette[theme];
+  const target = (tempoPosition(tempo) - 0.5) * slideLength;
+  useEffect(() => invalidate(), [target, isFocused, theme, invalidate]);
+
+  useFrame((state, delta) => {
+    if (!thumb.current) return;
+    const next = still ? target : MathUtils.damp(thumb.current.position.x, target, 24, Math.min(delta, 0.05));
+    thumb.current.position.x = Math.abs(next - target) < settle ? target : next;
+    if (thumb.current.position.x !== target) state.invalidate();
+  });
+
+  /** Where the pointer's ray meets the slider, even when the pointer has left it. */
+  const follow = (event: ThreeEvent<PointerEvent>) => {
+    if (!track.current) return;
+    const ray = event.ray.clone().applyMatrix4(new Matrix4().copy(track.current.matrixWorld).invert());
+    const x = ray.origin.x - (ray.origin.y / ray.direction.y) * ray.direction.x;
+    onTempo(tempoAt(x / slideLength + 0.5));
+  };
+  const stop = () => {
+    isDragging.current = false;
+  };
+
+  return (
+    <group
+      ref={track}
+      position={[1.56, 0.34, 1.26]}
+      onPointerOver={() => setCursor("pointer")}
+      onPointerOut={() => setCursor("")}
+      onPointerDown={(event: ThreeEvent<PointerEvent>) => {
+        event.stopPropagation();
+        (event.target as Element).setPointerCapture(event.pointerId);
+        isDragging.current = true;
+        follow(event);
+      }}
+      onPointerMove={(event: ThreeEvent<PointerEvent>) => isDragging.current && follow(event)}
+      onPointerUp={stop}
+      onPointerCancel={stop}
+      onLostPointerCapture={stop}
+    >
+      {/* Easier to hit than the thin groove. It is never drawn. */}
+      <mesh visible={false}>
+        <boxGeometry args={[slideLength + 0.5, 0.3, 0.6]} />
       </mesh>
+      <mesh>
+        <boxGeometry args={[slideLength + 0.24, 0.012, 0.1]} />
+        <meshStandardMaterial color={colors.well} roughness={0.9} />
+      </mesh>
+      <group ref={thumb} position={[target, 0, 0]}>
+        {isFocused && (
+          <mesh position={[0, 0.02, 0]}>
+            <boxGeometry args={[0.44, 0.03, 0.58]} />
+            <meshBasicMaterial color="#ffffff" toneMapped={false} />
+          </mesh>
+        )}
+        <RoundedBox args={[0.3, 0.26, 0.44]} radius={0.06} position={[0, 0.13, 0]} castShadow>
+          <meshStandardMaterial color={colors.cap} roughness={0.5} />
+        </RoundedBox>
+        <mesh position={[0, 0.262, 0]}>
+          <boxGeometry args={[0.04, 0.008, 0.3]} />
+          <meshBasicMaterial color={siteConfig.brandColor} toneMapped={false} />
+        </mesh>
+      </group>
     </group>
   );
 }
@@ -130,21 +257,21 @@ function Knob({ theme, still, onKnob }: Pick<SceneProps, "theme" | "still" | "on
 
   return (
     <group
-      position={[2.02, 0.36, 0.84]}
-      onPointerOver={() => (document.body.style.cursor = "pointer")}
-      onPointerOut={() => (document.body.style.cursor = "")}
+      position={[2.14, 0.36, 0.5]}
+      onPointerOver={() => setCursor("pointer")}
+      onPointerOut={() => setCursor("")}
       onClick={(event: ThreeEvent<MouseEvent>) => {
         event.stopPropagation();
         onKnob({ x: event.nativeEvent.clientX, y: event.nativeEvent.clientY });
       }}
     >
       <group ref={knob} rotation={[0, target, 0]}>
-        <mesh castShadow receiveShadow position={[0, 0.2, 0]}>
-          <cylinderGeometry args={[0.5, 0.56, 0.5, 48]} />
+        <mesh castShadow receiveShadow position={[0, 0.14, 0]}>
+          <cylinderGeometry args={[0.41, 0.46, 0.36, 48]} />
           <meshStandardMaterial color={colors.knob} roughness={0.42} />
         </mesh>
-        <mesh position={[0, 0.455, -0.26]}>
-          <boxGeometry args={[0.085, 0.02, 0.34]} />
+        <mesh position={[0, 0.325, -0.21]}>
+          <boxGeometry args={[0.08, 0.02, 0.29]} />
           <meshBasicMaterial color={colors.mark} toneMapped={false} />
         </mesh>
       </group>
@@ -152,33 +279,21 @@ function Knob({ theme, still, onKnob }: Pick<SceneProps, "theme" | "still" | "on
   );
 }
 
-function Vents({ color }: { color: string }) {
+function Grille({ color }: { color: string }) {
   return [0, 1, 2, 3].map((index) => (
-    <mesh key={index} position={[0.98, 0.342, 0.45 + index * 0.26]}>
-      <boxGeometry args={[0.7, 0.012, 0.09]} />
+    <mesh key={index} position={[0.94, 0.342, 0.02 + index * 0.23]}>
+      <boxGeometry args={[0.86, 0.012, 0.08]} />
       <meshStandardMaterial color={color} roughness={0.9} />
     </mesh>
   ));
 }
 
-function Device({ keys, activeIndex, focusedIndex, idle, theme, still, onPress, onKnob, onReady }: SceneProps) {
+function Device({ pattern, step, tempo, focus, text, theme, still, onPress, onTempo, onKnob, onReady }: SceneProps) {
   const root = useRef<Group>(null);
-  const screen = useRef<Mesh>(null);
   const { invalidate, viewport, gl, scene, camera, setFrameloop } = useThree();
   const colors = devicePalette[theme];
-  const active = activeIndex === null ? null : keys[activeIndex];
   const keyGeometry = useMemo(() => createKeyGeometry(0.84, keyHeight, 0.84), []);
   useDispose(keyGeometry);
-  const display = useMemo(
-    () => screenTexture(active, { title: idle.title, line: idle.line }),
-    [active, idle.title, idle.line],
-  );
-  useDispose(display);
-
-  useEffect(() => {
-    if (screen.current) (screen.current.material as MeshStandardMaterial).needsUpdate = true;
-    invalidate();
-  }, [display, invalidate]);
 
   // Shaders are prepared in the background, so the page never freezes for the first frame.
   useEffect(() => {
@@ -203,16 +318,16 @@ function Device({ keys, activeIndex, focusedIndex, idle, theme, still, onPress, 
 
   useFrame((state, delta) => {
     if (!root.current || still) return;
-    const step = Math.min(delta, 0.05);
+    const ease = Math.min(delta, 0.05);
     const x = 0.02 - state.pointer.y * 0.09;
     const y = -0.3 + state.pointer.x * 0.16;
-    root.current.rotation.x = MathUtils.damp(root.current.rotation.x, x, 5, step);
-    root.current.rotation.y = MathUtils.damp(root.current.rotation.y, y, 5, step);
+    root.current.rotation.x = MathUtils.damp(root.current.rotation.x, x, 5, ease);
+    root.current.rotation.y = MathUtils.damp(root.current.rotation.y, y, 5, ease);
     if (Math.abs(root.current.rotation.x - x) + Math.abs(root.current.rotation.y - y) > settle) state.invalidate();
   });
 
   return (
-    <group ref={root} rotation={[0.02, -0.3, 0]} scale={Math.min(1, viewport.width / 7.1)}>
+    <group ref={root} rotation={[0.02, -0.3, 0]} scale={Math.min(1, viewport.width / 7.2)}>
       <RoundedBox args={[5.9, 0.66, 3.5]} radius={0.24} smoothness={6} castShadow receiveShadow>
         <meshStandardMaterial color={colors.casing} roughness={0.48} />
       </RoundedBox>
@@ -221,33 +336,15 @@ function Device({ keys, activeIndex, focusedIndex, idle, theme, still, onPress, 
         <RoundedBox args={[2.98, 0.05, 2.98]} radius={0.024} position={[0, 0.322, 0]} receiveShadow>
           <meshStandardMaterial color={colors.well} roughness={0.85} />
         </RoundedBox>
-        {keys.map((item, index) => (
-          <Keycap
-            key={item.name}
-            item={item}
-            index={index}
-            isActive={index === activeIndex}
-            isFocused={index === focusedIndex}
-            theme={theme}
-            still={still}
-            geometry={keyGeometry}
-            onPress={onPress}
-          />
+        {pattern.map((isOn, index) => (
+          <Keycap key={index} index={index} isOn={isOn} isPlaying={isOn && index === step} isFocused={index === focus} theme={theme} still={still} geometry={keyGeometry} onPress={onPress} />
         ))}
       </group>
 
-      <group position={[1.56, 0.33, -0.78]}>
-        <RoundedBox args={[2.2, 0.1, 1.46]} radius={0.045} receiveShadow>
-          <meshStandardMaterial color="#0b0b0b" roughness={0.3} />
-        </RoundedBox>
-        <mesh ref={screen} position={[0, 0.054, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-          <planeGeometry args={[2.04, 1.275]} />
-          <meshBasicMaterial map={display} toneMapped={false} />
-        </mesh>
-      </group>
-
-      <Vents color={colors.well} />
+      <Screen text={text} pattern={pattern} step={step} still={still} />
+      <Grille color={colors.well} />
       <Knob theme={theme} still={still} onKnob={onKnob} />
+      <Slider tempo={tempo} isFocused={focus === "tempo"} theme={theme} still={still} onTempo={onTempo} />
     </group>
   );
 }
@@ -262,7 +359,7 @@ export default function DeviceScene(props: SceneProps) {
       flat
       camera={{ position: [0, 6.7, 5.5], fov: 31 }}
       onCreated={({ camera, gl }) => {
-        camera.lookAt(0, -0.1, 0.1);
+        camera.lookAt(0, -0.2, 0.28);
         gl.debug.checkShaderErrors = process.env.NODE_ENV === "development";
         gl.domElement.addEventListener("webglcontextlost", props.onLost, { once: true });
       }}

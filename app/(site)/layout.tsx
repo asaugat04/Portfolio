@@ -1,6 +1,7 @@
 import Script from "next/script";
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
+import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { siteConfig } from "@/config/site";
 
 export default function SiteLayout({ children }: LayoutProps<"/">) {
@@ -9,6 +10,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
       <a href="#main" className="fixed top-3 left-3 z-50 -translate-y-24 rounded-key bg-ink px-4 py-3 font-semibold text-paper focus:translate-y-0">
         Skip to content
       </a>
+      <SmoothScroll />
       <Header />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         {children}
