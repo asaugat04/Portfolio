@@ -13,6 +13,8 @@ import { runAction } from "./run-action";
 
 type Inputs = Record<string, string | boolean>;
 
+const question = "Leave without saving your changes?";
+
 const separators = { lines: "\n", tags: ", " } as const;
 
 /** Lists are typed as text. The server receives them as real lists. */
@@ -71,16 +73,29 @@ export function RecordForm({ fields, values, media = [], submitLabel = "Save cha
     // Links inside the dashboard do not unload the page, so the browser would not ask.
     const ask = (event: MouseEvent) => {
       const link = event.target instanceof Element && event.target.closest("a[href]:not([target])");
-      if (!link || event.metaKey || event.ctrlKey || window.confirm("Leave without saving your changes?")) return;
+      if (!link || event.metaKey || event.ctrlKey || window.confirm(question)) return;
       event.preventDefault();
       event.stopPropagation();
     };
-    window.addEventListener("beforeunload", warn);
-    document.addEventListener("click", ask, true);
-    return () => {
+    // The Back button first lands on a copy of this screen, which leaves time to ask.
+    const addCopy = () => {
+      if (!window.history.state?.unsaved) window.history.pushState({ ...window.history.state, unsaved: true }, "");
+    };
+    const askOnBack = () => {
+      if (!window.confirm(question)) return addCopy();
+      stop();
+      window.history.back();
+    };
+    const stop = () => {
       window.removeEventListener("beforeunload", warn);
       document.removeEventListener("click", ask, true);
+      window.removeEventListener("popstate", askOnBack);
     };
+    addCopy();
+    window.addEventListener("popstate", askOnBack);
+    window.addEventListener("beforeunload", warn);
+    document.addEventListener("click", ask, true);
+    return stop;
   }, [isDirty]);
 
   const submit = handleSubmit(async (inputs) => {

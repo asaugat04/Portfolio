@@ -52,8 +52,10 @@ npm run test:security   # builds, starts and attacks the real app on port 54850
 2. Make new Neon, Cloudinary and Resend keys and put them in the host's settings.
 3. Make a new `BETTER_AUTH_SECRET` with `openssl rand -base64 32`.
 4. Set `NEXT_PUBLIC_SITE_URL` to the real address. Share images, the sitemap and sign in depend on it.
-5. Host it on Vercel, or behind a proxy that overwrites `x-real-ip` and `x-forwarded-for`. The sign in and contact limits count by visitor address.
-6. Submit `/sitemap.xml` in Google Search Console.
+5. Host it on Vercel, or behind a proxy that overwrites `x-real-ip` and `x-forwarded-for`. The sign in and contact limits count by visitor address. On your own server, run `npm run build` before a restart, or pages can show content from the last build until they refresh.
+6. Check every project's live address. `onlinenotesnepal.com` does not exist in public DNS, so its button leads nowhere.
+7. Upload an up to date resume in the dashboard under Resume file.
+8. Submit `/sitemap.xml` in Google Search Console.
 
 ## Blog
 

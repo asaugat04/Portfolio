@@ -25,13 +25,13 @@ export default async function HomePage() {
       <JsonLd data={homeGraph(profile, skills)} />
 
       <section className="bg-field text-on-field">
-        <div className="shell grid gap-x-6 pt-8 pb-12 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[1fr_1.12fr] lg:content-center lg:pt-4">
-          <div className="lg:self-end">
-            <h1 className="display text-[clamp(3rem,1.3rem+6.8vw,8.25rem)]">{profile.name}</h1>
+        <div className="shell grid gap-x-6 pt-8 pb-12 split:min-h-[calc(100svh-4.5rem)] split:grid-cols-[1fr_1.12fr] split:content-center split:pt-4">
+          <div className="split:self-end">
+            <h1 className="display text-[clamp(3rem,1.3rem+6.8vw,8.25rem)] min-[2200px]:text-[10rem]">{profile.name}</h1>
             <p className="heading mt-6 max-w-[24ch] text-title">{profile.headline}</p>
           </div>
           {/* Phones see the device right after the headline. Wide screens see it beside everything. */}
-          <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <div className="split:col-start-2 split:row-span-2 split:row-start-1">
             <Device idle={{ title: profile.name.split(" ")[0], line: profile.role }} />
           </div>
           <div>

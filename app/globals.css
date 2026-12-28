@@ -2,6 +2,13 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* Room for two columns: a wide screen, or a phone held sideways. */
+@custom-variant split {
+  @media (min-width: 64rem), (min-width: 40rem) and (max-height: 31.25rem) and (orientation: landscape) {
+    @slot;
+  }
+}
+
 /* The one place colours are defined. config/site.ts repeats the ones metadata needs.
    Yellow is for things you press, things you are on, and the device. It is never a background. */
 :root {
@@ -138,6 +145,9 @@
 @utility shell {
   width: 100%;
   max-width: 88rem;
+  @media (min-width: 2200px) {
+    max-width: 116rem;
+  }
   margin-inline: auto;
   padding-inline: max(clamp(1.125rem, 4vw, 4rem), env(safe-area-inset-left), env(safe-area-inset-right));
 }
@@ -181,16 +191,6 @@
   }
 }
 
-/* The picture drifts inside its frame while the frame crosses the screen. */
-@utility scroll-drift {
-  @media screen and (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      animation: scroll-drift linear both;
-      animation-timeline: view();
-    }
-  }
-}
-
 @keyframes scroll-rise {
   from {
     opacity: 0;
@@ -201,15 +201,6 @@
 @keyframes scroll-key {
   from {
     transform: perspective(70rem) translateY(3rem) rotateX(-14deg) scale(0.94);
-  }
-}
-
-@keyframes scroll-drift {
-  from {
-    transform: scale(1.1) translateY(-3%);
-  }
-  to {
-    transform: scale(1.1) translateY(3%);
   }
 }
 

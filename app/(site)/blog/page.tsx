@@ -8,7 +8,11 @@ import { getProfile } from "@/lib/content/queries";
 import { JsonLd, listGraph } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
 
-export const generateMetadata = (): Promise<Metadata> => pageMetadata("blog");
+export const generateMetadata = async (): Promise<Metadata> => {
+  const [metadata, { hashnodeHost }] = await Promise.all([pageMetadata("blog"), getProfile()]);
+  // Search engines have nothing to find here until a blog address is set.
+  return hashnodeHost ? metadata : { ...metadata, robots: { index: false, follow: true } };
+};
 
 export default async function BlogPage() {
   const [{ posts, isDown }, { hashnodeHost }] = await Promise.all([getFeed(), getProfile()]);
