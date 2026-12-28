@@ -10,7 +10,7 @@ export function ContactCall({ email }: { email: string }) {
   return (
     <div>
       <h2 className="display text-display">
-        <Link href={routes.contact} className="underline decoration-[0.08em] underline-offset-[0.12em] hover:decoration-[0.16em]">
+        <Link href={routes.contact} className="underline decoration-brand decoration-[0.08em] underline-offset-[0.12em] hover:decoration-[0.16em]">
           Write to me
         </Link>
       </h2>

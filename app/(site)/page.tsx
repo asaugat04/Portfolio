@@ -32,7 +32,7 @@ export default async function HomePage() {
             <p className="heading mt-6 max-w-[24ch] text-title">{profile.headline}</p>
             <p className="mt-4 max-w-[52ch]">{profile.intro}</p>
             <div className="mt-9 flex flex-wrap gap-x-4 gap-y-5">
-              <ButtonLink href={routes.work} tone="field">See the work</ButtonLink>
+              <ButtonLink href={routes.work}>See the work</ButtonLink>
               <ButtonLink href={routes.contact} tone="plain">Write to me</ButtonLink>
             </div>
             {profile.isAvailable && profile.availability && (

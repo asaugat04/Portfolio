@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import clsx from "clsx";
 import Link from "next/link";
 import { ScreenHeading } from "@/components/admin/screen-heading";
 import { adminScreens } from "@/config/admin-navigation";
@@ -22,7 +23,7 @@ export default async function AdminHomePage() {
   return (
     <>
       <ScreenHeading title={`Hello, ${profile.name.split(" ")[0]}`} />
-      <Link href={adminScreens.messages} className="block rounded-screen bg-brand p-6 text-on-brand underline-offset-4 hover:underline sm:p-8">
+      <Link href={adminScreens.messages} className={clsx("block rounded-screen p-6 underline-offset-4 hover:underline sm:p-8", unread > 0 ? "bg-brand text-on-brand" : "bg-panel")}>
         <span className="heading text-title">
           {unread === 0 ? "No unread messages" : unread === 1 ? "One unread message" : `${unread} unread messages`}
         </span>

@@ -40,7 +40,7 @@ function fitText(context: CanvasRenderingContext2D, value: string, max: number) 
 
 export const screenTexture = (active: DeviceKey | null, idle: { title: string; line: string }) =>
   draw(768, 480, (context) => {
-    context.fillStyle = "#101214";
+    context.fillStyle = "#0b0b0b";
     context.fillRect(0, 0, 768, 480);
     context.fillStyle = siteConfig.brandColor;
     context.textBaseline = "alphabetic";

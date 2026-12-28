@@ -2,41 +2,42 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* The one place colours are defined. config/site.ts repeats the brand colour for metadata. */
+/* The one place colours are defined. config/site.ts repeats the ones metadata needs.
+   Yellow is for things you press, things you are on, and the device. It is never a background. */
 :root {
   color-scheme: light;
   --brand: #ffc200;
-  --on-brand: #1d1f23;
+  --on-brand: #121212;
 
-  /* The field is the casing: the hero and header. It trades places with the device. */
-  --field: #ffc200;
-  --on-field: #1d1f23;
-  --field-mute: #4a3d0f;
-  --field-line: #1d1f2340;
+  /* The field is behind the header, the hero and page titles. */
+  --field: #ffffff;
+  --on-field: #121212;
+  --field-mute: #575757;
+  --field-line: #12121226;
 
-  --paper: #eceef0;
+  --paper: #f0f0f0;
   --panel: #ffffff;
-  --ink: #1d1f23;
-  --mute: #555a62;
-  --line: #cdd1d6;
-  --input-line: #7d838c;
+  --ink: #121212;
+  --mute: #575757;
+  --line: #d2d2d2;
+  --input-line: #7f7f7f;
   --danger: #b3261e;
   --ok: #1c6b3c;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --field: #1d1f23;
-  --on-field: #f1f2f2;
-  --field-mute: #aeb2ba;
-  --field-line: #f1f2f22e;
+  --field: #080808;
+  --on-field: #f4f4f4;
+  --field-mute: #b0b0b0;
+  --field-line: #f4f4f42e;
 
-  --paper: #24272c;
-  --panel: #2f333a;
-  --ink: #f1f2f2;
-  --mute: #aeb2ba;
-  --line: #434851;
-  --input-line: #858b95;
+  --paper: #121212;
+  --panel: #1e1e1e;
+  --ink: #f4f4f4;
+  --mute: #b0b0b0;
+  --line: #363636;
+  --input-line: #828282;
   --danger: #ff9d94;
   --ok: #7fd6a0;
 }
@@ -114,8 +115,8 @@
   }
 
   ::selection {
-    background: var(--ink);
-    color: var(--brand);
+    background: var(--brand);
+    color: var(--on-brand);
   }
 }
 
@@ -276,7 +277,7 @@
       overflow-x: auto;
       padding: 1.25rem;
       border-radius: var(--radius-key);
-      background: #17191c;
+      background: #0d0d0d;
       color: #f4f5f5;
       line-height: 1.55;
       overflow-wrap: normal;

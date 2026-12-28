@@ -4,7 +4,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { ImageResponse } from "next/og";
 import { cacheTags } from "@/config/cache";
 import { seoPages, type SeoPageKey } from "@/config/pages";
-import { siteConfig } from "@/config/site";
+import { siteConfig, themeConfig } from "@/config/site";
 import { getPost } from "@/lib/blog/queries";
 import { getProfile, getProject } from "@/lib/content/queries";
 
@@ -40,17 +40,17 @@ async function renderImage(type: string, slug: string) {
   const titleSize = text.title.length > 60 ? 60 : text.title.length > 28 ? 80 : 116;
   const image = new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72, background: siteConfig.brandColor, color: "#1d1f23" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72, background: themeConfig.colors.dark, color: "#ffffff" }}>
         <div style={{ display: "flex", gap: 18 }}>
-          {["#f4f5f5", "#3a3f47", "#f4f5f5"].map((cap, index) => (
-            <div key={index} style={{ display: "flex", width: 92, height: 88, borderRadius: 16, background: index === 1 ? "#1d1f23" : "#a87f00", padding: "5px 9px 18px" }}>
+          {["#303030", siteConfig.brandColor, "#303030"].map((cap, index) => (
+            <div key={index} style={{ display: "flex", width: 92, height: 88, borderRadius: 16, background: index === 1 ? "#a87f00" : "#1a1a1a", padding: "5px 9px 18px" }}>
               <div style={{ width: "100%", height: "100%", borderRadius: 11, background: cap }} />
             </div>
           ))}
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <div style={{ fontFamily: "Display", fontSize: titleSize, lineHeight: 1, letterSpacing: "-0.035em" }}>{text.title}</div>
-          <div style={{ fontFamily: "Body", fontSize: 38 }}>{text.line}</div>
+          <div style={{ fontFamily: "Body", fontSize: 38, color: siteConfig.brandColor }}>{text.line}</div>
         </div>
       </div>
     ),
